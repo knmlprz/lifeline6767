@@ -1,0 +1,72 @@
+{
+  "event": {
+    "code": "EMSR756",
+    "name": "Flood in South West Poland (Storm Boris)",
+    "event_date": "2024-09-14",
+    "area": "Dolina Białej Lądeckiej: AOI18 Lądek-Zdrój, AOI19 Stronie Śląskie"
+  },
+  "map_view": {
+    "bbox_4326": [
+      16.714491,
+      50.24148,
+      16.982061,
+      50.376237
+    ],
+    "center_4326": [
+      16.85,
+      50.31
+    ],
+    "zoom": 12
+  },
+  "damage_transport": {
+    "closed": {
+      "count": 128,
+      "km": 5.11
+    },
+    "likely_closed": {
+      "count": 178,
+      "km": 11.08
+    },
+    "unknown": {
+      "count": 346,
+      "km": 21.46
+    }
+  },
+  "bridges": 2,
+  "hazard_counts": {
+    "flood_trace": 209,
+    "flooded_area": 44,
+    "landslide": 5
+  },
+  "population_ghsl": {
+    "AOI18": 7584,
+    "AOI19": 7378,
+    "AOI18+AOI19": 14963
+  },
+  "imagery": [
+    {
+      "aoi": "AOI18",
+      "sensor": "GeoEye-1",
+      "resolution_m": 0.5,
+      "date": "2024-09-25"
+    },
+    {
+      "aoi": "AOI19",
+      "sensor": "WorldView-3",
+      "resolution_m": 0.5,
+      "date": "2024-09-23"
+    },
+    {
+      "aoi": "AOI19",
+      "sensor": "GeoEye-1",
+      "resolution_m": 0.5,
+      "date": "2024-09-25",
+      "note": "monitoring"
+    }
+  ],
+  "attribution": [
+    "© European Union, Copernicus Emergency Management Service, EMSR756",
+    "GHSL © European Union (JRC), CC BY 4.0"
+  ],
+  "note": "PEOPLE CUT OFF / BEST FIRST REPAIR come from Person 2's graph analysis, not from this bundle."
+}

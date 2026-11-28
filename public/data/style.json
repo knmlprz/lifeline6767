@@ -1,0 +1,55 @@
+{
+  "lifeline_status": {
+    "closed": {
+      "color": "#c0392b",
+      "width": 4,
+      "label": "Zamknięte (zniszczone)"
+    },
+    "likely_closed": {
+      "color": "#e67e22",
+      "width": 3,
+      "label": "Prawdopodobnie zamknięte (uszkodzone)"
+    },
+    "unknown": {
+      "color": "#8e7cc3",
+      "width": 2,
+      "label": "Niepewne (możliwe uszkodzenie)"
+    },
+    "open": {
+      "color": "#27ae60",
+      "width": 2,
+      "label": "Otwarte"
+    }
+  },
+  "hazard_type": {
+    "flooded_area": {
+      "fill": "#3b82f6",
+      "opacity": 0.6,
+      "label": "Zalany obszar (woda na obrazie)"
+    },
+    "flood_trace": {
+      "fill": "#9cc3f5",
+      "opacity": 0.45,
+      "label": "Ślad powodzi"
+    },
+    "landslide": {
+      "fill": "#8d6e63",
+      "opacity": 0.6,
+      "label": "Osuwisko"
+    }
+  },
+  "not_analysed": {
+    "fill": "#777777",
+    "opacity": 0.25,
+    "pattern": "hatch",
+    "label": "Nie analizowano (brak danych)"
+  },
+  "aoi": {
+    "line": "#000000",
+    "width": 1.5
+  },
+  "attribution": [
+    "© European Union, Copernicus Emergency Management Service, EMSR756",
+    "GHSL © European Union (JRC), CC BY 4.0"
+  ]
+}
