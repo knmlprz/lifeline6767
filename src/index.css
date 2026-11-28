@@ -15,6 +15,7 @@
   --closed: #c0392b;
   --likely: #e67e22;
   --unknown: #8e7cc3;
+  --partial: #e8b23a;
   --flood: #6fa3ec;
 
   --f: 'Overpass Variable', 'Overpass', system-ui, sans-serif;
@@ -63,11 +64,6 @@ button { font: inherit; color: inherit; }
 .mark path { stroke: var(--teal); stroke-width: 2.4; stroke-linecap: round; fill: none; }
 .mark .gap { stroke: var(--cut); stroke-dasharray: 2 3; transition: stroke 0.6s, stroke-dasharray 0.6s; }
 .mark.joined .gap { stroke: var(--teal); stroke-dasharray: none; }
-.mock-inline { font-size: var(--t-xs); color: #8a4b0e; border-left: 3px solid var(--likely); padding-left: 8px; margin-bottom: 10px !important; }
-.mock-badge {
-  margin: 0; font-size: var(--t-xs); line-height: 1.35; color: #ffd8a8;
-  border-left: 3px solid var(--likely); padding: 2px 0 2px 8px; max-width: 300px;
-}
 
 /* ---------- hero: the one loud element ---------- */
 .hero {
@@ -84,6 +80,7 @@ button { font: inherit; color: inherit; }
 .hero-label { font-size: var(--t-l); font-weight: 500; margin-top: 6px; }
 .hero-back { font-size: var(--t-l); font-weight: 700; color: var(--teal); margin-top: 4px; opacity: 0; transition: opacity 0.5s; }
 .hero-back.on { opacity: 1; }
+.hero-back.sub { opacity: 1; color: #c5d3d6; font-weight: 600; }
 .hero-intro {
   margin-top: 60px !important; font-size: var(--t-xl); font-weight: 600; max-width: 22ch; line-height: 1.2;
 }
@@ -131,7 +128,10 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- map markers ---------- */
-.town-label { pointer-events: none; display: flex; flex-direction: column; line-height: 1.1; }
+.town-label { pointer-events: none; display: none; flex-direction: column; line-height: 1.1; }
+.town-label.show { display: flex; }
+.town-label.collide { visibility: hidden; }
+.town-label.no-count .tp { display: none; }
 .town-label .tn {
   color: #d6e1e3; font-size: 12px; font-weight: 600;
   text-shadow: 0 0 3px var(--night), 0 0 3px var(--night), 0 0 6px var(--night);
@@ -139,6 +139,20 @@ button { font: inherit; color: inherit; }
 .town-label .tp { color: var(--cut); font-size: 12px; font-weight: 800; text-shadow: 0 0 3px var(--night), 0 0 6px var(--night); }
 .town-label.is-cut .tn { color: var(--hi); }
 .town-label.is-back .tn { color: var(--teal); }
+.town-label.is-partial .tp { color: var(--partial); }
+
+.hospital-pointer { pointer-events: auto; cursor: default; }
+.hospital-pointer .hp-in {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--night-2); border: 1px solid var(--night-line); border-radius: 99px; padding: 3px 10px 3px 6px;
+  color: var(--hi); font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.hospital-pointer.to-w .hp-in { transform: translateX(-42%); }
+.hospital-pointer.to-e .hp-in { transform: translateX(42%); }
+.hospital-pointer.to-n.to-w .hp-in { transform: translate(-42%, -60%); }
+.hospital-pointer.to-n.to-e .hp-in { transform: translate(42%, -60%); }
+.hospital-pointer svg { width: 16px; height: 16px; flex: none; }
+.hospital-pointer path { stroke: #6fa3ec; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 .service { width: 20px; height: 20px; filter: drop-shadow(0 0 2px var(--night)); }
 .service svg { width: 100%; height: 100%; display: block; }
@@ -195,6 +209,24 @@ button { font: inherit; color: inherit; }
 .numbers .n-main dd { font-size: 3.25rem; color: var(--cut-ink); }
 .numbers small { font-size: var(--t-m); font-weight: 600; color: var(--ink-2); }
 .numbers.pending dd { color: var(--rule); }
+.numbers .footnote { grid-column: 1 / -1; margin: 0; font-size: var(--t-xs); color: var(--ink-2); line-height: 1.4; }
+.small { font-size: var(--t-xs); }
+
+.scenario { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.scenario legend { font-size: var(--t-s); font-weight: 700; padding: 0; margin-bottom: 8px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); border-radius: 9px; overflow: hidden; }
+.seg label {
+  display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px; cursor: pointer;
+  font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); border-left: 1px solid var(--rule);
+}
+.seg label:first-child { border-left: 0; }
+.seg label span { font-size: var(--t-m); font-weight: 800; color: var(--ink); }
+.seg label.on { background: var(--ink); color: #c9d6d9; }
+.seg label.on span { color: var(--hi); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
+.scenario:disabled .seg { opacity: 0.55; }
+.scenario:disabled label { cursor: default; }
 
 .decision { display: flex; flex-direction: column; gap: 8px; }
 .decision.on { background: var(--hi); margin: 0 -12px; padding: 14px 12px 16px; border-radius: 10px; border: 1px solid var(--rule); }
@@ -204,6 +236,7 @@ button { font: inherit; color: inherit; }
 .chip.s-closed { color: var(--closed); }
 .chip.s-likely_closed { color: #a85a12; }
 .chip.s-unknown { color: #6a59a8; }
+.chip.s-bridge { color: var(--ink); }
 .rep-gain { font-size: var(--t-m); }
 .cta {
   margin-top: 4px; align-self: flex-start; background: var(--ink); color: var(--hi); border: 0; border-radius: 8px;
@@ -222,12 +255,13 @@ button { font: inherit; color: inherit; }
 .chart figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .chart-title { font-weight: 700; font-size: var(--t-s); }
 .linkish { background: none; border: 0; padding: 0; color: var(--ink-2); font-size: var(--t-xs); text-decoration: underline; cursor: pointer; }
-.legend-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .legend-item {
   display: flex; align-items: center; gap: 6px; background: transparent; border: 1.5px solid transparent; border-radius: 99px;
   padding: 3px 9px 3px 7px; font-size: var(--t-xs); font-weight: 600; cursor: pointer; color: var(--ink-2);
   white-space: nowrap;
 }
+.legend-item { cursor: default; }
 .legend-item.on { border-color: var(--ink); color: var(--ink); background: var(--hi); }
 .chart-box { position: relative; }
 .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -256,6 +290,8 @@ button { font: inherit; color: inherit; }
 .lg-dot { width: 12px; height: 12px; border-radius: 50%; }
 .lg-dot.ok { background: var(--teal); }
 .lg-dot.cut { border: 3px solid var(--cut); background: var(--night); }
+.lg-dot.partial { background: var(--partial); }
+.lg-svc { width: 8px; height: 8px; border-radius: 50%; background: #b9c7cb; border: 1px solid var(--night); margin: 0 2px; }
 .lg-line { width: 22px; height: 0; border-top: 3px dashed; }
 .lg-line.closed { border-color: var(--closed); }
 .lg-line.likely { border-color: var(--likely); }
@@ -282,7 +318,8 @@ button { font: inherit; color: inherit; }
   .hero, .hero.docked { right: 12px; left: auto; top: 10px; bottom: auto; align-items: flex-end; text-align: right; }
   .hero-num, .hero.docked .hero-num { font-size: 2.6rem; }
   .hero-label, .hero.docked .hero-label { font-size: var(--t-xs); max-width: 18ch; }
-  .hero-back { display: none; }
+  .hero-back, .hero-back.sub { display: none; }
+  .hospital-pointer .hp-in { font-size: 10px; padding: 2px 7px 2px 4px; transform: none !important; }
   .hero-intro { display: none; }
   .attribution { top: auto; bottom: 96px; right: 8px; left: 8px; max-width: none; font-size: 9.5px; }
   .town-label .tn { font-size: 10px; }

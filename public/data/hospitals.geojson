@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "hospitals",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{ "type": "Feature", "properties": { "osm": "node/4291813749", "name": "Szpital Powiatowy w Kłodzku (ZOZ Kłodzko)", "amenity": "hospital" }, "geometry": { "type": "Point", "coordinates": [ 16.660476, 50.455583 ] } },
+{ "type": "Feature", "properties": { "osm": "relation/3577334", "name": "Specjalistyczne Centrum Medyczne, Polanica-Zdrój (SOR)", "amenity": "hospital" }, "geometry": { "type": "Point", "coordinates": [ 16.500695, 50.407505 ] } }
+]
+}

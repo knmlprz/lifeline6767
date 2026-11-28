@@ -8,19 +8,14 @@ i wykres porównania LIFELINE z dwoma baseline'ami.
 
 Stack: Vite + React + TypeScript + MapLibre GL. Strona jest statyczna, więc działa na Vercelu i offline.
 
-## Stan danych
+## Dane
 
-| Plik w `public/data/` | Stan |
-|---|---|
-| `damage_transport`, `hazard_extent`, `not_analysed`, `aoi`, `image_footprints`, `summary`, `style` | **prawdziwe** (paczka Osoby 1) |
-| `roads.geojson`, `towns.geojson`, `services.geojson`, `results.json` | **testowe** (`"mock": true`) |
+Wszystkie pliki w `public/data/` są prawdziwe: paczka `lifeline_frontend_data` z 28.11 (Copernicus EMS EMSR756,
+OSM, GHSL, wyniki analizy dostępu). Co frontend czyta z którego pliku i które klucze muszą się zgadzać:
+**[CONTRACT.md](CONTRACT.md)**.
 
-Dane testowe robi `tools/make_mock_data.py`: szkielet dróg wyznacza z kształtu dolin, które pokazują szkody
-CEMS, miejscowości i ludność wymyśla, a potem liczy prawdziwy algorytm z planu (Access, RV, strategia
-zachłanna, baseline A i B, Monte Carlo). Liczby na ekranie są więc spójne, ale **nie są prawdziwe**,
-dlatego strona pokazuje znacznik „Test data”. Znika sam, gdy `results.json` ma `"mock": false`.
-
-Format plików i klucze między nimi: **[CONTRACT.md](CONTRACT.md)**.
+Próg 45 minut jest parametrem, nie normą: strona pokazuje go z gwiazdką i przypisem, a obok liczbę osób
+bez żadnej trasy (2 595), która od progu nie zależy.
 
 ## Uruchomienie
 
@@ -28,14 +23,13 @@ Format plików i klucze między nimi: **[CONTRACT.md](CONTRACT.md)**.
 npm install
 npm run dev          # http://localhost:5173, z przeładowaniem na żywo
 npm run offline      # build + podgląd na http://localhost:4173, dokładnie to, co pójdzie na Vercel
-npm run mock         # odtwarza dane testowe (wymaga: pip install networkx shapely)
 ```
 
-## Podmiana na prawdziwe dane
+## Nowy przebieg analizy
 
-1. Wrzuć pliki od Osób 2–4 do `public/data/` pod tymi samymi nazwami.
+1. `bash scripts/run_all.sh` w repo analizy, rozpakuj nowy zip do `public/data/` (nadpisz pliki).
 2. `npm run dev`, otwórz konsolę przeglądarki (F12). Każde niepasujące ID pojawi się jako `[LIFELINE data] ...`.
-3. Brak `results.json` nie psuje strony: zostają prawdziwe warstwy Copernicus i informacja, czego brakuje.
+3. Commit i push: Vercel sam wdroży nową wersję.
 
 ## Wdrożenie na Vercel
 
@@ -57,9 +51,10 @@ Dane mają nagłówek bez cache, więc po podmianie plików jury od razu widzi n
 | R | od początku |
 | B | podkład OpenStreetMap (tylko z internetem) |
 
-Adresy specjalne:
-- `?autoplay`: cała sekwencja sama z trzema naprawami, do nagrania zapasowego.
-- `?clean`: bez znacznika danych testowych (tylko do nagrania na prawdziwych danych).
+Adres specjalny `?autoplay`: cała sekwencja sama z trzema naprawami, do nagrania zapasowego.
+
+W kroku „Cut off” przełącznik optymistyczny / bazowy / pesymistyczny odpowiada na pytanie jury
+„a jeśli Copernicus się myli?”.
 
 Offline: `npm run offline` na laptopie i otwórz `http://localhost:4173`. Fonty i dane są w paczce,
 mapa nie potrzebuje kafelków z internetu (podkład OSM jest domyślnie wyłączony).
@@ -67,13 +62,12 @@ mapa nie potrzebuje kafelków z internetu (podkład OSM jest domyślnie wyłącz
 ## Struktura
 
 ```
-src/App.tsx            sekwencja demo, panel decyzji, klawiatura, autoplay
+src/App.tsx            sekwencja demo, panel decyzji, scenariusze, klawiatura, autoplay
 src/MapView.tsx        MapLibre: warstwy, animacje, dymek „Restore this first”
 src/StrategyChart.tsx  wykres strategii (najechanie, tabela, wybór strategii steruje mapą)
-src/data.ts            wczytanie plików i sprawdzenie zgodności ID
+src/data.ts            wczytanie paczki, tłumaczenie na model frontendu, sprawdzenie zgodności ID
 src/types.ts           typy kontraktu danych
 src/theme.ts           kolory (sprawdzone pod daltonizm), teksty kroków
-tools/make_mock_data.py generator danych testowych = przykład eksportu dla Osób 2 i 4
 ```
 
-Wymagane podpisy (Copernicus EMS, GHSL, OSM przy podkładzie) są na mapie w prawym górnym rogu.
+Wymagane podpisy (Copernicus EMS, GHSL, OpenStreetMap) są na mapie w prawym górnym rogu.

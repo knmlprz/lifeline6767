@@ -48,8 +48,27 @@
     "line": "#000000",
     "width": 1.5
   },
+  "settlement_status": {
+    "cut_off": {
+      "color": "#c0392b",
+      "label": "Odcięta (≥50% mieszkańców bez dostępu)"
+    },
+    "partial": {
+      "color": "#e67e22",
+      "label": "Częściowo odcięta"
+    },
+    "ok": {
+      "color": "#27ae60",
+      "label": "Dostęp zachowany"
+    }
+  },
+  "roads": {
+    "open": "#bdbdbd",
+    "intervention_highlight": "#1f4fd1"
+  },
   "attribution": [
     "© European Union, Copernicus Emergency Management Service, EMSR756",
-    "GHSL © European Union (JRC), CC BY 4.0"
+    "GHSL © European Union (JRC), CC BY 4.0",
+    "© OpenStreetMap contributors (ODbL)"
   ]
 }

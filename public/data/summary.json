@@ -66,7 +66,68 @@
   ],
   "attribution": [
     "© European Union, Copernicus Emergency Management Service, EMSR756",
-    "GHSL © European Union (JRC), CC BY 4.0"
+    "GHSL © European Union (JRC), CC BY 4.0",
+    "© OpenStreetMap contributors (ODbL)"
   ],
-  "note": "PEOPLE CUT OFF / BEST FIRST REPAIR come from Person 2's graph analysis, not from this bundle."
+  "network": {
+    "headline_base": {
+      "people_cut_off": 5150,
+      "people_cut_off_no_route": 2595,
+      "people_beyond_threshold_only": 2555,
+      "essential_facilities_unreachable": 8,
+      "best_first_repair": {
+        "group": 6,
+        "names": "DW 392",
+        "people_reconnected": 2640,
+        "has_bridge": true,
+        "damaged_m": 1592.6
+      }
+    },
+    "scenarios": {
+      "optimistic": {
+        "people_cut_off": 571,
+        "people_cut_off_no_route": 571,
+        "essential_facilities_unreachable": 0,
+        "impassable_edges": 35
+      },
+      "base": {
+        "people_cut_off": 5150,
+        "people_cut_off_no_route": 2595,
+        "essential_facilities_unreachable": 8,
+        "impassable_edges": 122
+      },
+      "pessimistic": {
+        "people_cut_off": 13066,
+        "people_cut_off_no_route": 12231,
+        "essential_facilities_unreachable": 19,
+        "impassable_edges": 424
+      }
+    },
+    "threshold_min": 45,
+    "threshold_notice": {
+      "is_parameter_not_decision": true,
+      "pl": "Próg czasu dojazdu do szpitala to PARAMETR, nie decyzja zespołu LIFELINE. Brak polskiej normy; wartość musi ustalić użytkownik (centrum zarządzania kryzysowego / WKRM). Liczba odciętych zależy od progu; liczba osób bez żadnej trasy nie zależy.",
+      "en": "The hospital travel-time threshold is a PARAMETER, not a LIFELINE team decision. No Polish legal norm exists; it must be set by the system user (crisis management centre). 'Cut off' counts depend on it; 'no route at all' does not.",
+      "people_cut_off_by_threshold_min_base": {
+        "30": 899,
+        "45": 5150,
+        "60": 2623
+      },
+      "people_no_route_base_threshold_independent": 2595,
+      "how_to_change": "config/network.yaml -> access.threshold_min, then bash scripts/run_all.sh",
+      "ui_suggestion": "Show the threshold next to the PEOPLE CUT OFF number, e.g. '5 150 bez szpitala w 45 min*'"
+    },
+    "gates": {
+      "B_measurable_access_loss": true,
+      "C_ranking_differs_from_largest_road": true,
+      "C_people_after_3_repairs": {
+        "LIFELINE": 4476,
+        "A_nearest_damage": 179,
+        "B_largest_road": 4000
+      },
+      "D_top_repair_share_of_cut_off": 0.513,
+      "D_top_repair_share_of_damaged_length": 0.104
+    }
+  },
+  "note": "network = accessibility analysis (OSM graph + GHSL); see README and reconnect_steps.json"
 }
