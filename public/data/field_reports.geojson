@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "field_reports",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{ "type": "Feature", "properties": { "report_id": "R1", "observation": "impassable", "protection_level_m": 7.0, "osnma_authenticated": true, "decision": "applied", "reason": "Jedna droga w promieniu błędu EGNOS", "edge_ids": "1972459042_4441087004_0;4441087004_1972459042_0", "road": "DW 392", "cems_status_before": "unknown", "status_after": "closed" }, "geometry": { "type": "Point", "coordinates": [ 16.821068, 50.339332 ] } },
+{ "type": "Feature", "properties": { "report_id": "R2", "observation": "passable", "protection_level_m": 9.0, "osnma_authenticated": true, "decision": "applied", "reason": "Jedna droga w promieniu błędu EGNOS", "edge_ids": "317442949_611637939_0;611637939_317442949_0", "road": "Adama Mickiewicza", "cems_status_before": "likely_closed", "status_after": "open" }, "geometry": { "type": "Point", "coordinates": [ 16.874384, 50.295503 ] } },
+{ "type": "Feature", "properties": { "report_id": "R3", "observation": "passable", "protection_level_m": 7.0, "osnma_authenticated": false, "decision": "rejected", "reason": "Galileo OSNMA: pozycja nieuwierzytelniona (możliwy spoofing)", "edge_ids": null, "road": null, "cems_status_before": null, "status_after": null }, "geometry": { "type": "Point", "coordinates": [ 16.821068, 50.339332 ] } },
+{ "type": "Feature", "properties": { "report_id": "R4", "observation": "impassable", "protection_level_m": 45.0, "osnma_authenticated": true, "decision": "ambiguous", "reason": "3 drogi w promieniu 45 m – nie wiadomo, której dotyczy meldunek. Wymagany meldunek z integralnością EGNOS (≤ 20 m)", "edge_ids": null, "road": null, "cems_status_before": null, "status_after": null }, "geometry": { "type": "Point", "coordinates": [ 16.512349, 50.42449 ] } }
+]
+}

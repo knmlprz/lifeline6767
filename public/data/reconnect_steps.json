@@ -86,6 +86,7 @@
       "step": 0,
       "repaired_group": null,
       "people_cut_off": 5150,
+      "people_cut_off_no_route": 2595,
       "settlements_cut_off": [
         "node/1860303393",
         "node/1860303394",
@@ -114,6 +115,7 @@
       "step": 1,
       "repaired_group": 6,
       "people_cut_off": 2510,
+      "people_cut_off_no_route": 2510,
       "settlements_cut_off": [
         "node/1860303393",
         "node/1860303397",
@@ -140,6 +142,7 @@
       "step": 2,
       "repaired_group": 2,
       "people_cut_off": 1150,
+      "people_cut_off_no_route": 1150,
       "settlements_cut_off": [
         "node/1860303393",
         "node/1860303411",
@@ -163,6 +166,7 @@
       "step": 3,
       "repaired_group": 12,
       "people_cut_off": 674,
+      "people_cut_off_no_route": 674,
       "settlements_cut_off": [
         "node/1860303411"
       ],
@@ -183,6 +187,7 @@
       "step": 4,
       "repaired_group": 17,
       "people_cut_off": 530,
+      "people_cut_off_no_route": 530,
       "settlements_cut_off": [],
       "settlements_partial": [
         "node/1860303475",
@@ -199,6 +204,7 @@
       "step": 5,
       "repaired_group": 3,
       "people_cut_off": 436,
+      "people_cut_off_no_route": 436,
       "settlements_cut_off": [],
       "settlements_partial": [
         "node/1860303475",
@@ -214,6 +220,7 @@
       "step": 6,
       "repaired_group": 22,
       "people_cut_off": 348,
+      "people_cut_off_no_route": 348,
       "settlements_cut_off": [],
       "settlements_partial": [
         "node/2285987088",
@@ -228,6 +235,7 @@
       "step": 7,
       "repaired_group": 18,
       "people_cut_off": 262,
+      "people_cut_off_no_route": 262,
       "settlements_cut_off": [],
       "settlements_partial": [
         "node/2285987088",
@@ -242,6 +250,7 @@
       "step": 8,
       "repaired_group": 15,
       "people_cut_off": 208,
+      "people_cut_off_no_route": 208,
       "settlements_cut_off": [],
       "settlements_partial": [
         "node/2285987088",
@@ -256,6 +265,7 @@
       "step": 9,
       "repaired_group": 25,
       "people_cut_off": 161,
+      "people_cut_off_no_route": 161,
       "settlements_cut_off": [],
       "settlements_partial": [
         "node/2285987088",
@@ -269,6 +279,7 @@
       "step": 10,
       "repaired_group": 16,
       "people_cut_off": 122,
+      "people_cut_off_no_route": 122,
       "settlements_cut_off": [],
       "settlements_partial": [
         "node/2285987088",

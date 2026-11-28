@@ -66,6 +66,46 @@
     "open": "#bdbdbd",
     "intervention_highlight": "#1f4fd1"
   },
+  "intervention_type": {
+    "temporary_bridge": {
+      "color": "#1f4fd1",
+      "icon": "bridge",
+      "label": "Most tymczasowy"
+    },
+    "clear_landslide": {
+      "color": "#8d6e63",
+      "icon": "excavator",
+      "label": "Uprzątnięcie osuwiska"
+    },
+    "clear_and_repair": {
+      "color": "#455a64",
+      "icon": "road",
+      "label": "Udrożnienie i naprawa doraźna"
+    },
+    "inspect_and_clear": {
+      "color": "#7e57c2",
+      "icon": "search",
+      "label": "Rozpoznanie i udrożnienie"
+    }
+  },
+  "field_report_decision": {
+    "applied": {
+      "color": "#27ae60",
+      "label": "Potwierdzone (Galileo OSNMA + EGNOS)"
+    },
+    "rejected": {
+      "color": "#c0392b",
+      "label": "Odrzucone – brak uwierzytelnienia OSNMA"
+    },
+    "ambiguous": {
+      "color": "#f1c40f",
+      "label": "Niejednoznaczne – za duży promień błędu"
+    }
+  },
+  "verify_priority": {
+    "color": "#f39c12",
+    "label": "Sprawdź w terenie"
+  },
   "attribution": [
     "© European Union, Copernicus Emergency Management Service, EMSR756",
     "GHSL © European Union (JRC), CC BY 4.0",

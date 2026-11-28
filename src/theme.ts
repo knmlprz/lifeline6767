@@ -9,6 +9,8 @@ export const COLORS = {
   cut: '#FF5B4A', // odcięta (pusty pierścień, pulsuje)
   highlight: '#F4F7F5', // rekomendowana naprawa
   service: '#B9C7CB',
+  verify: '#F39C12', // fallback, gdy style.json nie ma verify_priority
+  alert: '#F4F7F5',
 } as const
 
 // Wykres strategii (jasny panel). LIFELINE wyróżniony, baseline'y z innym wzorem linii.
@@ -18,19 +20,13 @@ export const SERIES = {
   nearest: { color: '#5560B8', dash: '6 4' },
 } as const
 
+// Polski zapis liczb: spacja (nierozdzielająca) jako separator tysięcy, także dla 4 cyfr ("5 150").
+let numLang: 'pl' | 'en' = 'pl'
+export const setNumberLang = (l: 'pl' | 'en') => { numLang = l }
 const nf = new Intl.NumberFormat('en-US')
-export const fmt = (n: number) => nf.format(Math.round(n))
+export const fmt = (n: number) => {
+  const s = nf.format(Math.round(n))
+  return numLang === 'pl' ? s.replace(/,/g, ' ') : s
+}
 
-export const STAGES = [
-  { key: 'before', title: 'Before', caption: 'The road network before the flood.' },
-  { key: 'copernicus', title: 'Copernicus', caption: 'Copernicus EMS maps the flood and the damaged roads from 0.5 m satellite imagery.' },
-  { key: 'damage', title: 'Damage', caption: 'Destroyed and damaged roads drop out of the network.' },
-  { key: 'cutoff', title: 'Cut off', caption: 'Villages that lost their route to a hospital.' },
-  { key: 'restore', title: 'Restore', caption: 'The repair that brings the most people back within reach comes first.' },
-] as const
-
-export const SCENARIO_TEXT = {
-  optimistic: { label: 'Optimistic', note: 'Only roads Copernicus marks as destroyed are closed.' },
-  base: { label: 'Base', note: 'Destroyed and damaged roads are closed; possibly damaged ones stay open.' },
-  pessimistic: { label: 'Pessimistic', note: 'Every road with any sign of damage is closed.' },
-} as const
+export const STAGE_KEYS = ['before', 'copernicus', 'damage', 'cutoff', 'restore'] as const

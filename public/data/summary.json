@@ -75,9 +75,12 @@
       "people_cut_off_no_route": 2595,
       "people_beyond_threshold_only": 2555,
       "essential_facilities_unreachable": 8,
-      "best_first_repair": {
+      "people_cut_off_outside_event_extent": 2291,
+      "best_first_intervention": {
         "group": 6,
         "names": "DW 392",
+        "intervention_type": "temporary_bridge",
+        "intervention_label": "Most tymczasowy (np. wojskowy most składany) w miejscu zniszczonej przeprawy",
         "people_reconnected": 2640,
         "has_bridge": true,
         "damaged_m": 1592.6
@@ -87,18 +90,21 @@
       "optimistic": {
         "people_cut_off": 571,
         "people_cut_off_no_route": 571,
+        "people_cut_off_outside_event_extent": 337,
         "essential_facilities_unreachable": 0,
         "impassable_edges": 35
       },
       "base": {
         "people_cut_off": 5150,
         "people_cut_off_no_route": 2595,
+        "people_cut_off_outside_event_extent": 2291,
         "essential_facilities_unreachable": 8,
         "impassable_edges": 122
       },
       "pessimistic": {
         "people_cut_off": 13066,
         "people_cut_off_no_route": 12231,
+        "people_cut_off_outside_event_extent": 8678,
         "essential_facilities_unreachable": 19,
         "impassable_edges": 424
       }
@@ -111,7 +117,8 @@
       "people_cut_off_by_threshold_min_base": {
         "30": 899,
         "45": 5150,
-        "60": 2623
+        "60": 2623,
+        "90": 2623
       },
       "people_no_route_base_threshold_independent": 2595,
       "how_to_change": "config/network.yaml -> access.threshold_min, then bash scripts/run_all.sh",
@@ -127,6 +134,10 @@
       },
       "D_top_repair_share_of_cut_off": 0.513,
       "D_top_repair_share_of_damaged_length": 0.104
+    },
+    "airlift_needed": {
+      "settlements": [],
+      "label": "Dowóz pomocy śmigłowcem / ewakuacja lotnicza (żadna z pierwszych interwencji nie przywraca dojazdu)"
     }
   },
   "note": "network = accessibility analysis (OSM graph + GHSL); see README and reconnect_steps.json"

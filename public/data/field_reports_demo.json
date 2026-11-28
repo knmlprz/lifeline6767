@@ -1,0 +1,694 @@
+{
+ "threshold_min": 45,
+ "source": "data/field_reports/demo_reports.json",
+ "simulated": true,
+ "rules": {
+  "require_osnma": true,
+  "max_protection_level_m": 20
+ },
+ "decisions": [
+  {
+   "report_id": "R1",
+   "observation": "impassable",
+   "protection_level_m": 7.0,
+   "osnma_authenticated": true,
+   "decision": "applied",
+   "reason": "Jedna droga w promieniu błędu EGNOS",
+   "edge_ids": "1972459042_4441087004_0;4441087004_1972459042_0",
+   "road": "DW 392",
+   "cems_status_before": "unknown",
+   "status_after": "closed"
+  },
+  {
+   "report_id": "R2",
+   "observation": "passable",
+   "protection_level_m": 9.0,
+   "osnma_authenticated": true,
+   "decision": "applied",
+   "reason": "Jedna droga w promieniu błędu EGNOS",
+   "edge_ids": "317442949_611637939_0;611637939_317442949_0",
+   "road": "Adama Mickiewicza",
+   "cems_status_before": "likely_closed",
+   "status_after": "open"
+  },
+  {
+   "report_id": "R3",
+   "observation": "passable",
+   "protection_level_m": 7.0,
+   "osnma_authenticated": false,
+   "decision": "rejected",
+   "reason": "Galileo OSNMA: pozycja nieuwierzytelniona (możliwy spoofing)",
+   "edge_ids": NaN,
+   "road": NaN,
+   "cems_status_before": NaN,
+   "status_after": NaN
+  },
+  {
+   "report_id": "R4",
+   "observation": "impassable",
+   "protection_level_m": 45.0,
+   "osnma_authenticated": true,
+   "decision": "ambiguous",
+   "reason": "3 drogi w promieniu 45 m – nie wiadomo, której dotyczy meldunek. Wymagany meldunek z integralnością EGNOS (≤ 20 m)",
+   "edge_ids": NaN,
+   "road": NaN,
+   "cems_status_before": NaN,
+   "status_after": NaN
+  }
+ ],
+ "before": {
+  "headline_base": {
+   "people_cut_off": 5150,
+   "people_cut_off_no_route": 2595,
+   "people_cut_off_outside_event_extent": 2291,
+   "essential_facilities_unreachable": 8,
+   "best_first_intervention": {
+    "group": 6,
+    "names": "DW 392",
+    "intervention_type": "temporary_bridge",
+    "intervention_label": "Most tymczasowy (np. wojskowy most składany) w miejscu zniszczonej przeprawy",
+    "damaged_m": 1592.6,
+    "has_bridge": true,
+    "people_reconnected": 2640,
+    "cems_ids": "AOI19_GRA_MONIT01_L0012_0;AOI19_GRA_MONIT01_L0013_0;AOI19_GRA_MONIT01_L0028_0;AOI19_GRA_MONIT01_L0104_0;AOI19_GRA_MONIT01_L0106_0;AOI19_GRA_MONIT01_L0344_0;AOI19_GRA_MONIT01_L0357_0;AOI19_GRA_MONIT01_L0374_0;AOI19_GRA_MONIT01_L0374_1;AOI19_GRA_MONIT01_L0375_0;AOI19_GRA_MONIT01_L0455_0;AOI19_GRA_MONIT01_L0456_0;AOI19_GRA_PRODUCT_L0065_0;AOI19_GRA_PRODUCT_L0083_0"
+   }
+  },
+  "uncertainty_band_people_cut_off": {
+   "optimistic": 571,
+   "base": 5150,
+   "pessimistic": 13066
+  },
+  "intervention_order": [
+   6,
+   2,
+   12,
+   17,
+   3,
+   22,
+   18,
+   15,
+   25,
+   16
+  ],
+  "steps": [
+   {
+    "step": 0,
+    "repaired_group": null,
+    "people_cut_off": 5150,
+    "people_cut_off_no_route": 2595,
+    "settlements_cut_off": [
+     "node/1860303393",
+     "node/1860303394",
+     "node/1860303397",
+     "node/1860303408",
+     "node/1860303411",
+     "node/1860303437",
+     "node/1860303439",
+     "node/1860303440",
+     "node/1860303475",
+     "node/31917003",
+     "node/31917024",
+     "node/31917041"
+    ],
+    "settlements_partial": [
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31916992"
+    ]
+   },
+   {
+    "step": 1,
+    "repaired_group": 6,
+    "people_cut_off": 2510,
+    "people_cut_off_no_route": 2510,
+    "settlements_cut_off": [
+     "node/1860303393",
+     "node/1860303397",
+     "node/1860303411",
+     "node/1860303440",
+     "node/31917024"
+    ],
+    "settlements_partial": [
+     "node/1860303394",
+     "node/1860303437",
+     "node/1860303475",
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31916992",
+     "node/31917003",
+     "node/31917041"
+    ]
+   },
+   {
+    "step": 2,
+    "repaired_group": 2,
+    "people_cut_off": 1150,
+    "people_cut_off_no_route": 1150,
+    "settlements_cut_off": [
+     "node/1860303393",
+     "node/1860303411",
+     "node/1860303440"
+    ],
+    "settlements_partial": [
+     "node/1860303394",
+     "node/1860303475",
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31917003",
+     "node/31917024",
+     "node/31917041"
+    ]
+   },
+   {
+    "step": 3,
+    "repaired_group": 12,
+    "people_cut_off": 674,
+    "people_cut_off_no_route": 674,
+    "settlements_cut_off": [
+     "node/1860303411"
+    ],
+    "settlements_partial": [
+     "node/1860303394",
+     "node/1860303475",
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31917003",
+     "node/31917041"
+    ]
+   },
+   {
+    "step": 4,
+    "repaired_group": 17,
+    "people_cut_off": 530,
+    "people_cut_off_no_route": 530,
+    "settlements_cut_off": [],
+    "settlements_partial": [
+     "node/1860303475",
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 5,
+    "repaired_group": 3,
+    "people_cut_off": 436,
+    "people_cut_off_no_route": 436,
+    "settlements_cut_off": [],
+    "settlements_partial": [
+     "node/1860303475",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 6,
+    "repaired_group": 22,
+    "people_cut_off": 348,
+    "people_cut_off_no_route": 348,
+    "settlements_cut_off": [],
+    "settlements_partial": [
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 7,
+    "repaired_group": 18,
+    "people_cut_off": 262,
+    "people_cut_off_no_route": 262,
+    "settlements_cut_off": [],
+    "settlements_partial": [
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 8,
+    "repaired_group": 15,
+    "people_cut_off": 208,
+    "people_cut_off_no_route": 208,
+    "settlements_cut_off": [],
+    "settlements_partial": [
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 9,
+    "repaired_group": 25,
+    "people_cut_off": 161,
+    "people_cut_off_no_route": 161,
+    "settlements_cut_off": [],
+    "settlements_partial": [
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758"
+    ]
+   },
+   {
+    "step": 10,
+    "repaired_group": 16,
+    "people_cut_off": 122,
+    "people_cut_off_no_route": 122,
+    "settlements_cut_off": [],
+    "settlements_partial": [
+     "node/2285987088",
+     "node/299177114",
+     "node/310479707",
+     "node/31916758"
+    ]
+   }
+  ],
+  "settlement_status_base": {
+   "node/1342149420": "ok",
+   "node/1860303393": "cut_off",
+   "node/1860303394": "cut_off",
+   "node/1860303397": "cut_off",
+   "node/1860303408": "cut_off",
+   "node/1860303410": "ok",
+   "node/1860303411": "cut_off",
+   "node/1860303414": "ok",
+   "node/1860303417": "ok",
+   "node/1860303420": "ok",
+   "node/1860303434": "ok",
+   "node/1860303437": "cut_off",
+   "node/1860303439": "cut_off",
+   "node/1860303440": "cut_off",
+   "node/1860303466": "ok",
+   "node/1860303467": "ok",
+   "node/1860303472": "ok",
+   "node/1860303475": "cut_off",
+   "node/2066673781": "ok",
+   "node/2067772232": "ok",
+   "node/2285987052": "ok",
+   "node/2285987060": "ok",
+   "node/2285987064": "partial",
+   "node/2285987068": "ok",
+   "node/2285987084": "ok",
+   "node/2285987085": "ok",
+   "node/2285987087": "ok",
+   "node/2285987088": "partial",
+   "node/2285987089": "partial",
+   "node/2285987113": "ok",
+   "node/2285987115": "ok",
+   "node/299177114": "partial",
+   "node/3009696369": "ok",
+   "node/3009736849": "ok",
+   "node/3009736850": "ok",
+   "node/310479707": "partial",
+   "node/31916576": "ok",
+   "node/31916625": "ok",
+   "node/31916758": "partial",
+   "node/31916992": "partial",
+   "node/31917003": "cut_off",
+   "node/31917024": "cut_off",
+   "node/31917041": "cut_off",
+   "node/31917408": "ok",
+   "node/350005916": "ok",
+   "node/350009881": "ok",
+   "node/350013640": "ok",
+   "node/413452002": "ok",
+   "node/413453147": "ok",
+   "node/610847618": "ok",
+   "node/610848010": "ok",
+   "node/611080360": "ok",
+   "node/692605202": "ok",
+   "node/692605205": "ok",
+   "node/692605577": "ok",
+   "node/692605580": "ok",
+   "node/692605583": "ok"
+  }
+ },
+ "after": {
+  "headline_base": {
+   "people_cut_off": 10181,
+   "people_cut_off_no_route": 1263,
+   "people_cut_off_outside_event_extent": 6580,
+   "essential_facilities_unreachable": 9,
+   "best_first_intervention": {
+    "group": 3,
+    "names": "(bez nazwy)",
+    "intervention_type": "clear_landslide",
+    "intervention_label": "Uprzątnięcie osuwiska i udrożnienie jezdni",
+    "damaged_m": 1052.2,
+    "has_bridge": false,
+    "people_reconnected": 5481,
+    "cems_ids": "AOI18_GRA_PRODUCT_L0001_0;AOI18_GRA_PRODUCT_L0073_0;AOI18_GRA_PRODUCT_L0074_0;AOI18_GRA_PRODUCT_L0078_0;AOI18_GRA_PRODUCT_L0079_0;AOI18_GRA_PRODUCT_L0080_0;AOI18_GRA_PRODUCT_L0093_0;AOI18_GRA_PRODUCT_L0094_0"
+   }
+  },
+  "uncertainty_band_people_cut_off": {
+   "optimistic": 571,
+   "base": 10181,
+   "pessimistic": 13066
+  },
+  "intervention_order": [
+   3,
+   5,
+   12,
+   9,
+   18,
+   2,
+   23,
+   19,
+   16,
+   26
+  ],
+  "steps": [
+   {
+    "step": 0,
+    "repaired_group": null,
+    "people_cut_off": 10181,
+    "people_cut_off_no_route": 1263,
+    "settlements_cut_off": [
+     "node/1860303393",
+     "node/1860303394",
+     "node/1860303397",
+     "node/1860303408",
+     "node/1860303411",
+     "node/1860303437",
+     "node/1860303439",
+     "node/1860303440",
+     "node/1860303475",
+     "node/2285987084",
+     "node/2285987113",
+     "node/2285987115",
+     "node/299177114",
+     "node/31917003",
+     "node/31917024",
+     "node/31917041",
+     "node/610847618",
+     "node/610848010"
+    ],
+    "settlements_partial": [
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/310479707",
+     "node/31916758",
+     "node/31916992"
+    ]
+   },
+   {
+    "step": 1,
+    "repaired_group": 3,
+    "people_cut_off": 4700,
+    "people_cut_off_no_route": 1247,
+    "settlements_cut_off": [
+     "node/1860303393",
+     "node/1860303394",
+     "node/1860303397",
+     "node/1860303408",
+     "node/1860303411",
+     "node/1860303437",
+     "node/1860303439",
+     "node/1860303440",
+     "node/1860303475",
+     "node/31917003",
+     "node/31917024",
+     "node/31917041"
+    ],
+    "settlements_partial": [
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31916992"
+    ]
+   },
+   {
+    "step": 2,
+    "repaired_group": 5,
+    "people_cut_off": 1250,
+    "people_cut_off_no_route": 1162,
+    "settlements_cut_off": [
+     "node/1860303393",
+     "node/1860303408",
+     "node/1860303411",
+     "node/1860303440"
+    ],
+    "settlements_partial": [
+     "node/1860303394",
+     "node/1860303475",
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31916992",
+     "node/31917003",
+     "node/31917024",
+     "node/31917041"
+    ]
+   },
+   {
+    "step": 3,
+    "repaired_group": 12,
+    "people_cut_off": 1065,
+    "people_cut_off_no_route": 686,
+    "settlements_cut_off": [
+     "node/1860303393",
+     "node/1860303408",
+     "node/1860303411",
+     "node/1860303440"
+    ],
+    "settlements_partial": [
+     "node/1860303394",
+     "node/1860303475",
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31916992",
+     "node/31917003",
+     "node/31917041"
+    ]
+   },
+   {
+    "step": 4,
+    "repaired_group": 9,
+    "people_cut_off": 705,
+    "people_cut_off_no_route": 658,
+    "settlements_cut_off": [
+     "node/1860303393",
+     "node/1860303411"
+    ],
+    "settlements_partial": [
+     "node/1860303394",
+     "node/1860303440",
+     "node/1860303475",
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31917003",
+     "node/31917041"
+    ]
+   },
+   {
+    "step": 5,
+    "repaired_group": 18,
+    "people_cut_off": 561,
+    "people_cut_off_no_route": 515,
+    "settlements_cut_off": [
+     "node/1860303393"
+    ],
+    "settlements_partial": [
+     "node/1860303440",
+     "node/1860303475",
+     "node/2285987064",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 6,
+    "repaired_group": 2,
+    "people_cut_off": 467,
+    "people_cut_off_no_route": 420,
+    "settlements_cut_off": [
+     "node/1860303393"
+    ],
+    "settlements_partial": [
+     "node/1860303440",
+     "node/1860303475",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 7,
+    "repaired_group": 23,
+    "people_cut_off": 380,
+    "people_cut_off_no_route": 333,
+    "settlements_cut_off": [
+     "node/1860303393"
+    ],
+    "settlements_partial": [
+     "node/1860303440",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 8,
+    "repaired_group": 19,
+    "people_cut_off": 293,
+    "people_cut_off_no_route": 246,
+    "settlements_cut_off": [
+     "node/1860303393"
+    ],
+    "settlements_partial": [
+     "node/1860303440",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 9,
+    "repaired_group": 16,
+    "people_cut_off": 239,
+    "people_cut_off_no_route": 193,
+    "settlements_cut_off": [
+     "node/1860303393"
+    ],
+    "settlements_partial": [
+     "node/1860303440",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758",
+     "node/31917003"
+    ]
+   },
+   {
+    "step": 10,
+    "repaired_group": 26,
+    "people_cut_off": 193,
+    "people_cut_off_no_route": 146,
+    "settlements_cut_off": [
+     "node/1860303393"
+    ],
+    "settlements_partial": [
+     "node/1860303440",
+     "node/2285987088",
+     "node/2285987089",
+     "node/299177114",
+     "node/31916758"
+    ]
+   }
+  ],
+  "settlement_status_base": {
+   "node/1342149420": "ok",
+   "node/1860303393": "cut_off",
+   "node/1860303394": "cut_off",
+   "node/1860303397": "cut_off",
+   "node/1860303408": "cut_off",
+   "node/1860303410": "ok",
+   "node/1860303411": "cut_off",
+   "node/1860303414": "ok",
+   "node/1860303417": "ok",
+   "node/1860303420": "ok",
+   "node/1860303434": "ok",
+   "node/1860303437": "cut_off",
+   "node/1860303439": "cut_off",
+   "node/1860303440": "cut_off",
+   "node/1860303466": "ok",
+   "node/1860303467": "ok",
+   "node/1860303472": "ok",
+   "node/1860303475": "cut_off",
+   "node/2066673781": "ok",
+   "node/2067772232": "ok",
+   "node/2285987052": "ok",
+   "node/2285987060": "ok",
+   "node/2285987064": "partial",
+   "node/2285987068": "ok",
+   "node/2285987084": "cut_off",
+   "node/2285987085": "ok",
+   "node/2285987087": "ok",
+   "node/2285987088": "partial",
+   "node/2285987089": "partial",
+   "node/2285987113": "cut_off",
+   "node/2285987115": "cut_off",
+   "node/299177114": "cut_off",
+   "node/3009696369": "ok",
+   "node/3009736849": "ok",
+   "node/3009736850": "ok",
+   "node/310479707": "partial",
+   "node/31916576": "ok",
+   "node/31916625": "ok",
+   "node/31916758": "partial",
+   "node/31916992": "partial",
+   "node/31917003": "cut_off",
+   "node/31917024": "cut_off",
+   "node/31917041": "cut_off",
+   "node/31917408": "ok",
+   "node/350005916": "ok",
+   "node/350009881": "ok",
+   "node/350013640": "ok",
+   "node/413452002": "ok",
+   "node/413453147": "ok",
+   "node/610847618": "cut_off",
+   "node/610848010": "cut_off",
+   "node/611080360": "ok",
+   "node/692605202": "ok",
+   "node/692605205": "ok",
+   "node/692605577": "ok",
+   "node/692605580": "ok",
+   "node/692605583": "ok"
+  }
+ }
+}

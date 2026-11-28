@@ -1,0 +1,455 @@
+{
+  "threshold_min": 45,
+  "notice": "EWSS (Galileo) carries 122-bit CAMF messages: coded fields + ellipse area only. ewss_fields must be mapped to the official EWSS-CAMF code tables before use. text_pl/text_en are for text channels (RCB Alert SMS, radio, app).",
+  "alerts": [
+    {
+      "settlement_osm": "node/1860303475",
+      "settlement": "Strachocin",
+      "status": "cut_off",
+      "people_affected": 1153,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 6,
+      "reconnected_by_group": 22,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Stroniu Śląskim",
+        "osm": "way/1126529702",
+        "minutes": 4.0
+      },
+      "ewss_area": {
+        "centre_lat": 50.30323,
+        "centre_lon": 16.87524,
+        "semi_major_m": 930,
+        "semi_minor_m": 450,
+        "azimuth_deg": 12
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Strachocin: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Stroniu Śląskim (4 min). Priorytet otwarcia: Dolna (okolice: Strachocin, Stronie Śląskie) – interwencja #6 (most tymczasowy).",
+      "text_en": "Strachocin: no 45-min access to hospital. Local help: Ochotnicza Straż Pożarna w Stroniu Śląskim (4 min). Priority reopening: Dolna (okolice: Strachocin, Stronie Śląskie) – intervention #6."
+    },
+    {
+      "settlement_osm": "node/31916992",
+      "settlement": "Stronie Śląskie",
+      "status": "partial",
+      "people_affected": 859,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 2,
+      "reconnected_by_group": 2,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Stroniu Śląskim",
+        "osm": "way/1126529702",
+        "minutes": 0.6
+      },
+      "ewss_area": {
+        "centre_lat": 50.29346,
+        "centre_lon": 16.87882,
+        "semi_major_m": 1255,
+        "semi_minor_m": 300,
+        "azimuth_deg": 167
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Stronie Śląskie: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Stroniu Śląskim (1 min). Priorytet otwarcia: Adama Mickiewicza; Nadbrzeżna; Rondo Zesłańców Sybiru (okolice: Stronie Śląskie, Strachocin) – interwencja #2 (most tymczasowy).",
+      "text_en": "Stronie Śląskie: no 45-min access to hospital. Local help: Ochotnicza Straż Pożarna w Stroniu Śląskim (1 min). Priority reopening: Adama Mickiewicza; Nadbrzeżna; Rondo Zesłańców Sybiru (okolice: Stronie Śląskie, Strachocin) – intervention #2."
+    },
+    {
+      "settlement_osm": "node/1860303397",
+      "settlement": "Goszów",
+      "status": "cut_off",
+      "people_affected": 617,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 2,
+      "reconnected_by_group": 2,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Starym Gierałtowie",
+        "osm": "way/330908687",
+        "minutes": 2.9
+      },
+      "ewss_area": {
+        "centre_lat": 50.29692,
+        "centre_lon": 16.89134,
+        "semi_major_m": 1410,
+        "semi_minor_m": 488,
+        "azimuth_deg": 55
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Goszów: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Starym Gierałtowie (3 min). Priorytet otwarcia: Adama Mickiewicza; Nadbrzeżna; Rondo Zesłańców Sybiru (okolice: Stronie Śląskie, Strachocin) – interwencja #2 (most tymczasowy).",
+      "text_en": "Goszów: no 45-min access to hospital. Local help: Ochotnicza Straż Pożarna w Starym Gierałtowie (3 min). Priority reopening: Adama Mickiewicza; Nadbrzeżna; Rondo Zesłańców Sybiru (okolice: Stronie Śląskie, Strachocin) – intervention #2."
+    },
+    {
+      "settlement_osm": "node/1860303394",
+      "settlement": "Bolesławów",
+      "status": "cut_off",
+      "people_affected": 480,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 4,
+      "reconnected_by_group": 17,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Bolesławowie",
+        "osm": "way/429063712",
+        "minutes": 0.0
+      },
+      "ewss_area": {
+        "centre_lat": 50.25734,
+        "centre_lon": 16.8915,
+        "semi_major_m": 690,
+        "semi_minor_m": 497,
+        "azimuth_deg": 171
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Bolesławów: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Bolesławowie (0 min). Priorytet otwarcia: droga bez nazwy (okolice: Stara Morawa, Bolesławów) – interwencja #4 (most tymczasowy).",
+      "text_en": "Bolesławów: no 45-min access to hospital. Local help: Ochotnicza Straż Pożarna w Bolesławowie (0 min). Priority reopening: droga bez nazwy (okolice: Stara Morawa, Bolesławów) – intervention #4."
+    },
+    {
+      "settlement_osm": "node/31917024",
+      "settlement": "Stary Gierałtów",
+      "status": "cut_off",
+      "people_affected": 459,
+      "no_route_at_all": true,
+      "reconnected_by_intervention_rank": 3,
+      "reconnected_by_group": 12,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Starym Gierałtowie",
+        "osm": "way/330908687",
+        "minutes": 1.0
+      },
+      "ewss_area": {
+        "centre_lat": 50.30756,
+        "centre_lon": 16.92761,
+        "semi_major_m": 1695,
+        "semi_minor_m": 379,
+        "azimuth_deg": 104
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "severe",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Stary Gierałtów: brak dojazdu do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Starym Gierałtowie (1 min). Priorytet otwarcia: droga bez nazwy (okolice: Nowy Gierałtów, Stary Gierałtów) – interwencja #3 (most tymczasowy).",
+      "text_en": "Stary Gierałtów: no road access to hospital. Local help: Ochotnicza Straż Pożarna w Starym Gierałtowie (1 min). Priority reopening: droga bez nazwy (okolice: Nowy Gierałtów, Stary Gierałtów) – intervention #3."
+    },
+    {
+      "settlement_osm": "node/1860303440",
+      "settlement": "Nowy Gierałtów",
+      "status": "cut_off",
+      "people_affected": 328,
+      "no_route_at_all": true,
+      "reconnected_by_intervention_rank": 3,
+      "reconnected_by_group": 12,
+      "local_help": null,
+      "ewss_area": {
+        "centre_lat": 50.30154,
+        "centre_lon": 16.96714,
+        "semi_major_m": 1717,
+        "semi_minor_m": 423,
+        "azimuth_deg": 116
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "severe",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Nowy Gierałtów: brak dojazdu do szpitala. Pomoc na miejscu: brak dostępnej placówki – czekaj na pomoc. Priorytet otwarcia: droga bez nazwy (okolice: Nowy Gierałtów, Stary Gierałtów) – interwencja #3 (most tymczasowy).",
+      "text_en": "Nowy Gierałtów: no road access to hospital. Local help: brak dostępnej placówki – czekaj na pomoc. Priority reopening: droga bez nazwy (okolice: Nowy Gierałtów, Stary Gierałtów) – intervention #3."
+    },
+    {
+      "settlement_osm": "node/31917041",
+      "settlement": "Stara Morawa",
+      "status": "cut_off",
+      "people_affected": 302,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 4,
+      "reconnected_by_group": 17,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Bolesławowie",
+        "osm": "way/429063712",
+        "minutes": 1.3
+      },
+      "ewss_area": {
+        "centre_lat": 50.26969,
+        "centre_lon": 16.88668,
+        "semi_major_m": 636,
+        "semi_minor_m": 434,
+        "azimuth_deg": 172
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Stara Morawa: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Bolesławowie (1 min). Priorytet otwarcia: droga bez nazwy (okolice: Stara Morawa, Bolesławów) – interwencja #4 (most tymczasowy).",
+      "text_en": "Stara Morawa: no 45-min access to hospital. Local help: Ochotnicza Straż Pożarna w Bolesławowie (1 min). Priority reopening: droga bez nazwy (okolice: Stara Morawa, Bolesławów) – intervention #4."
+    },
+    {
+      "settlement_osm": "node/31917003",
+      "settlement": "Stójków",
+      "status": "cut_off",
+      "people_affected": 248,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 9,
+      "reconnected_by_group": 25,
+      "local_help": null,
+      "ewss_area": {
+        "centre_lat": 50.31758,
+        "centre_lon": 16.88528,
+        "semi_major_m": 950,
+        "semi_minor_m": 406,
+        "azimuth_deg": 7
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Stójków: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: brak dostępnej placówki – czekaj na pomoc. Priorytet otwarcia: Strachocin (okolice: Stójków) – interwencja #9 (rozpoznanie i udrożnienie).",
+      "text_en": "Stójków: no 45-min access to hospital. Local help: brak dostępnej placówki – czekaj na pomoc. Priority reopening: Strachocin (okolice: Stójków) – intervention #9."
+    },
+    {
+      "settlement_osm": "node/2285987088",
+      "settlement": "Romanowo Górne",
+      "status": "partial",
+      "people_affected": 147,
+      "no_route_at_all": true,
+      "reconnected_by_intervention_rank": null,
+      "reconnected_by_group": null,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Nowym Waliszowie",
+        "osm": "way/363469409",
+        "minutes": 5.9
+      },
+      "ewss_area": {
+        "centre_lat": 50.35279,
+        "centre_lon": 16.74478,
+        "semi_major_m": 960,
+        "semi_minor_m": 491,
+        "azimuth_deg": 104
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "severe",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Romanowo Górne: brak dojazdu do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Nowym Waliszowie (6 min). Brak interwencji w pierwszych 10 – rozważ dowóz lotniczy lub objazd lokalny.",
+      "text_en": "Romanowo Górne: no road access to hospital. Local help: Ochotnicza Straż Pożarna w Nowym Waliszowie (6 min). Not reconnected by the first 10 interventions – consider airlift or local detour."
+    },
+    {
+      "settlement_osm": "node/1860303411",
+      "settlement": "Kletno",
+      "status": "cut_off",
+      "people_affected": 136,
+      "no_route_at_all": true,
+      "reconnected_by_intervention_rank": 4,
+      "reconnected_by_group": 17,
+      "local_help": null,
+      "ewss_area": {
+        "centre_lat": 50.26107,
+        "centre_lon": 16.86625,
+        "semi_major_m": 970,
+        "semi_minor_m": 300,
+        "azimuth_deg": 68
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "severe",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Kletno: brak dojazdu do szpitala. Pomoc na miejscu: brak dostępnej placówki – czekaj na pomoc. Priorytet otwarcia: droga bez nazwy (okolice: Stara Morawa, Bolesławów) – interwencja #4 (most tymczasowy).",
+      "text_en": "Kletno: no road access to hospital. Local help: brak dostępnej placówki – czekaj na pomoc. Priority reopening: droga bez nazwy (okolice: Stara Morawa, Bolesławów) – intervention #4."
+    },
+    {
+      "settlement_osm": "node/299177114",
+      "settlement": "Lądek-Zdrój",
+      "status": "partial",
+      "people_affected": 127,
+      "no_route_at_all": true,
+      "reconnected_by_intervention_rank": null,
+      "reconnected_by_group": null,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "OSP Lądek Zdrój",
+        "osm": "way/358602487",
+        "minutes": 0.3
+      },
+      "ewss_area": {
+        "centre_lat": 50.34783,
+        "centre_lon": 16.8681,
+        "semi_major_m": 1908,
+        "semi_minor_m": 300,
+        "azimuth_deg": 119
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "severe",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Lądek-Zdrój: brak dojazdu do szpitala. Pomoc na miejscu: OSP Lądek Zdrój (0 min). Brak interwencji w pierwszych 10 – rozważ dowóz lotniczy lub objazd lokalny.",
+      "text_en": "Lądek-Zdrój: no road access to hospital. Local help: OSP Lądek Zdrój (0 min). Not reconnected by the first 10 interventions – consider airlift or local detour."
+    },
+    {
+      "settlement_osm": "node/31916758",
+      "settlement": "Trzebieszowice",
+      "status": "partial",
+      "people_affected": 68,
+      "no_route_at_all": true,
+      "reconnected_by_intervention_rank": null,
+      "reconnected_by_group": null,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "OSP Trzebieszowice",
+        "osm": "way/253326522",
+        "minutes": 0.0
+      },
+      "ewss_area": {
+        "centre_lat": 50.34744,
+        "centre_lon": 16.7675,
+        "semi_major_m": 893,
+        "semi_minor_m": 300,
+        "azimuth_deg": 104
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "severe",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Trzebieszowice: brak dojazdu do szpitala. Pomoc na miejscu: OSP Trzebieszowice (0 min). Brak interwencji w pierwszych 10 – rozważ dowóz lotniczy lub objazd lokalny.",
+      "text_en": "Trzebieszowice: no road access to hospital. Local help: OSP Trzebieszowice (0 min). Not reconnected by the first 10 interventions – consider airlift or local detour."
+    },
+    {
+      "settlement_osm": "node/1860303437",
+      "settlement": "Młynowiec",
+      "status": "cut_off",
+      "people_affected": 68,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 2,
+      "reconnected_by_group": 2,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Stroniu Śląskim",
+        "osm": "way/1126529702",
+        "minutes": 3.5
+      },
+      "ewss_area": {
+        "centre_lat": 50.27511,
+        "centre_lon": 16.90554,
+        "semi_major_m": 922,
+        "semi_minor_m": 604,
+        "azimuth_deg": 159
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Młynowiec: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Stroniu Śląskim (3 min). Priorytet otwarcia: Adama Mickiewicza; Nadbrzeżna; Rondo Zesłańców Sybiru (okolice: Stronie Śląskie, Strachocin) – interwencja #2 (most tymczasowy).",
+      "text_en": "Młynowiec: no 45-min access to hospital. Local help: Ochotnicza Straż Pożarna w Stroniu Śląskim (3 min). Priority reopening: Adama Mickiewicza; Nadbrzeżna; Rondo Zesłańców Sybiru (okolice: Stronie Śląskie, Strachocin) – intervention #2."
+    },
+    {
+      "settlement_osm": "node/1860303408",
+      "settlement": "Kamienica",
+      "status": "cut_off",
+      "people_affected": 62,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 1,
+      "reconnected_by_group": 6,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Bolesławowie",
+        "osm": "way/429063712",
+        "minutes": 1.9
+      },
+      "ewss_area": {
+        "centre_lat": 50.23488,
+        "centre_lon": 16.8842,
+        "semi_major_m": 2467,
+        "semi_minor_m": 300,
+        "azimuth_deg": 5
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Kamienica: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Bolesławowie (2 min). Priorytet otwarcia: DW 392 (okolice: Stójków) – interwencja #1 (most tymczasowy).",
+      "text_en": "Kamienica: no 45-min access to hospital. Local help: Ochotnicza Straż Pożarna w Bolesławowie (2 min). Priority reopening: DW 392 (okolice: Stójków) – intervention #1."
+    },
+    {
+      "settlement_osm": "node/1860303439",
+      "settlement": "Nowa Morawa",
+      "status": "cut_off",
+      "people_affected": 42,
+      "no_route_at_all": false,
+      "reconnected_by_intervention_rank": 1,
+      "reconnected_by_group": 6,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Bolesławowie",
+        "osm": "way/429063712",
+        "minutes": 1.9
+      },
+      "ewss_area": {
+        "centre_lat": 50.24472,
+        "centre_lon": 16.90183,
+        "semi_major_m": 977,
+        "semi_minor_m": 300,
+        "azimuth_deg": 164
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "moderate",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Nowa Morawa: brak dojazdu w 45 min do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Bolesławowie (2 min). Priorytet otwarcia: DW 392 (okolice: Stójków) – interwencja #1 (most tymczasowy).",
+      "text_en": "Nowa Morawa: no 45-min access to hospital. Local help: Ochotnicza Straż Pożarna w Bolesławowie (2 min). Priority reopening: DW 392 (okolice: Stójków) – intervention #1."
+    },
+    {
+      "settlement_osm": "node/2285987089",
+      "settlement": "Romanowo",
+      "status": "partial",
+      "people_affected": 33,
+      "no_route_at_all": true,
+      "reconnected_by_intervention_rank": 10,
+      "reconnected_by_group": 16,
+      "local_help": {
+        "amenity": "fire_station",
+        "name": "Ochotnicza Straż Pożarna w Żelaźnie",
+        "osm": "way/363448330",
+        "minutes": 6.1
+      },
+      "ewss_area": {
+        "centre_lat": 50.35365,
+        "centre_lon": 16.73073,
+        "semi_major_m": 486,
+        "semi_minor_m": 300,
+        "azimuth_deg": 35
+      },
+      "ewss_fields": {
+        "hazard": "flood / infrastructure failure (road access lost)",
+        "severity": "severe",
+        "guidance_intent": "stay in place, use local help point, follow crisis-centre instructions"
+      },
+      "text_pl": "Romanowo: brak dojazdu do szpitala. Pomoc na miejscu: Ochotnicza Straż Pożarna w Żelaźnie (6 min). Priorytet otwarcia: Bystrzycka (okolice: Romanowo, Romanowo Górne) – interwencja #10 (rozpoznanie i udrożnienie).",
+      "text_en": "Romanowo: no road access to hospital. Local help: Ochotnicza Straż Pożarna w Żelaźnie (6 min). Priority reopening: Bystrzycka (okolice: Romanowo, Romanowo Górne) – intervention #10."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Network } from './types'
 import { SERIES, fmt } from './theme'
+import { useT } from './i18n'
 
 interface Props {
   network: Network
@@ -20,6 +21,7 @@ function niceMax(v: number) {
 }
 
 export function StrategyChart({ network, ceiling, k }: Props) {
+  const t = useT()
   const [hover, setHover] = useState<number | null>(null)
   const [table, setTable] = useState(false)
   const series = network.curves
@@ -31,28 +33,33 @@ export function StrategyChart({ network, ceiling, k }: Props) {
   const y = (v: number) => M.top + ih - (v / yMax) * ih
   const ticks = [0, yMax / 2, yMax]
 
-  const ends = series.map((s) => ({ key: s.key, label: s.label, y: y(s.values[s.values.length - 1]) })).sort((a, b) => a.y - b.y)
-  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14
+  const ends = series.map((s) => ({ key: s.key, label: t.series[s.key], y: y(s.values[s.values.length - 1]) })).sort((a, b) => a.y - b.y)
+  // długie etykiety (PL) łamiemy na dwie linie, żeby zmieściły się na prawym marginesie
+  const lines = (l: string) => (l.length > 13 && l.includes(' ') ? [l.slice(0, l.indexOf(' ')), l.slice(l.indexOf(' ') + 1)] : [l])
+  for (let i = 1; i < ends.length; i++) {
+    const gap = 14 * lines(ends[i - 1].label).length
+    if (ends[i].y - ends[i - 1].y < gap) ends[i].y = ends[i - 1].y + gap
+  }
   const drawOrder = [...series.filter((s) => s.key !== 'lifeline'), ...series.filter((s) => s.key === 'lifeline')]
 
   return (
     <figure className="chart">
       <figcaption>
-        <span className="chart-title">People back in reach per repair (base)</span>
-        <button type="button" className="linkish" onClick={() => setTable((t) => !t)}>{table ? 'Show chart' : 'Show table'}</button>
+        <span className="chart-title">{t.chartTitle}</span>
+        <button type="button" className="linkish" onClick={() => setTable((t) => !t)}>{table ? t.showChart : t.showTable}</button>
       </figcaption>
-      <ul className="legend-row" aria-label="Repair strategies">
+      <ul className="legend-row" aria-label={t.strategies}>
         {series.map((s) => (
           <li key={s.key} className={`legend-item ${s.key === 'lifeline' ? 'on' : ''}`}>
             <svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke={SERIES[s.key].color} strokeWidth="2.5" strokeDasharray={SERIES[s.key].dash} /></svg>
-            {s.label}
+            {t.series[s.key]}
           </li>
         ))}
       </ul>
 
       {table ? (
         <table className="chart-table">
-          <thead><tr><th>Repairs</th>{series.map((s) => <th key={s.key}>{s.label}</th>)}</tr></thead>
+          <thead><tr><th>{t.repairsCol}</th>{series.map((s) => <th key={s.key}>{t.series[s.key]}</th>)}</tr></thead>
           <tbody>
             {Array.from({ length: K }, (_, i) => i + 1).map((i) => (
               <tr key={i} className={i === k ? 'cur' : ''}><td>{i}</td>{series.map((s) => <td key={s.key}>{s.values[i] !== undefined ? fmt(s.values[i]) : ''}</td>)}</tr>
@@ -61,7 +68,7 @@ export function StrategyChart({ network, ceiling, k }: Props) {
         </table>
       ) : (
         <div className="chart-box">
-          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Line chart: people back in reach after each repair, LIFELINE compared with two simpler orders"
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.chartAria}
             onMouseLeave={() => setHover(null)}
             onMouseMove={(e) => {
               const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect()
@@ -69,18 +76,18 @@ export function StrategyChart({ network, ceiling, k }: Props) {
               const i = Math.round(((px - M.left) / iw) * K)
               setHover(i >= 0 && i <= K ? i : null)
             }}>
-            {ticks.map((t) => (
-              <g key={t}>
-                <line x1={M.left} x2={M.left + iw} y1={y(t)} y2={y(t)} className="grid" />
-                <text x={M.left - 6} y={y(t) + 4} className="axis" textAnchor="end">{t >= 1000 ? `${fmt(t / 1000)}k` : fmt(t)}</text>
+            {ticks.map((v) => (
+              <g key={v}>
+                <line x1={M.left} x2={M.left + iw} y1={y(v)} y2={y(v)} className="grid" />
+                <text x={M.left - 6} y={y(v) + 4} className="axis" textAnchor="end">{v >= 1000 ? t.thousand(v / 1000) : fmt(v)}</text>
               </g>
             ))}
             <line x1={M.left} x2={M.left + iw} y1={y(ceiling)} y2={y(ceiling)} className="ceiling" />
-            <text x={M.left + 4} y={y(ceiling) - 5} className="axis">everyone cut off ({fmt(ceiling)})</text>
+            <text x={M.left + 4} y={y(ceiling) - 5} className="axis">{t.everyoneCut(ceiling)}</text>
             {Array.from({ length: K + 1 }, (_, i) => i).map((i) => (
               <text key={i} x={x(i)} y={H - M.bottom + 16} className="axis" textAnchor="middle">{i}</text>
             ))}
-            <text x={M.left + iw} y={H - 2} className="axis" textAnchor="end">repairs</text>
+            <text x={M.left + iw} y={H - 2} className="axis" textAnchor="end">{t.repairsAxis}</text>
             {k > 0 && <line x1={x(k)} x2={x(k)} y1={M.top} y2={M.top + ih} className="now" />}
             {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={M.top} y2={M.top + ih} className="cross" />}
             {drawOrder.map((s) => (
@@ -92,13 +99,17 @@ export function StrategyChart({ network, ceiling, k }: Props) {
                 ))}
               </g>
             ))}
-            {ends.map((e) => <text key={e.key} x={M.left + iw + 8} y={e.y + 4} className="endlabel">{e.label}</text>)}
+            {ends.map((e) => (
+              <text key={e.key} x={M.left + iw + 8} y={e.y + 4} className="endlabel">
+                {lines(e.label).map((l, i) => <tspan key={i} x={M.left + iw + 8} dy={i ? 12 : 0}>{l}</tspan>)}
+              </text>
+            ))}
           </svg>
           {hover !== null && (
             <div className="chart-tip" style={{ left: `${(x(hover) / W) * 100}%` }}>
-              <b>After {hover} {hover === 1 ? 'repair' : 'repairs'}</b>
+              <b>{t.afterN(hover)}</b>
               {series.map((s) => (
-                <span key={s.key}><i style={{ background: SERIES[s.key].color }} />{s.label}<em>{s.values[hover] !== undefined ? fmt(s.values[hover]) : ''}</em></span>
+                <span key={s.key}><i style={{ background: SERIES[s.key].color }} />{t.series[s.key]}<em>{s.values[hover] !== undefined ? fmt(s.values[hover]) : ''}</em></span>
               ))}
             </div>
           )}

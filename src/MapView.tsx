@@ -4,9 +4,11 @@ import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 // MapLibre 6 ładuje worker z osobnego pliku; Vite kopiuje go do dist/ i podaje adres.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import { centroidOf } from './data'
-import type { AppData, RoadStatus } from './types'
-import { COLORS, fmt } from './theme'
+import { ellipse } from './data'
+import type { AppData, Mode, Repair, RoadStatus } from './types'
+import { COLORS } from './theme'
+import type { Strings } from './i18n'
+import { iconSvg } from './icons'
 
 maplibregl.setWorkerUrl(workerUrl)
 
@@ -18,7 +20,15 @@ export interface NextRepair {
   first: boolean
 }
 
+export interface MapFocus {
+  key: number // zmiana klucza = nowy ruch kamery
+  bbox?: [number, number, number, number]
+  center?: [number, number]
+  zoom?: number
+}
+
 export interface MapState {
+  mode: Mode
   stage: number // 0 before, 1 copernicus, 2 damage, 3 cut off, 4 restore
   impassable: RoadStatus[]
   repairedEdges: string[]
@@ -29,8 +39,20 @@ export interface MapState {
   backTowns: string[]
   lostCounts: Record<string, number> | null // osoby bez dostępu w miejscowości (tylko stan po zdarzeniu)
   next: NextRepair | null
+  repairs: Map<number, Repair> | null // naprawy dla bieżącego progu (ranking, rv_people)
+  badges: number[] // grupy interwencji ze znacznikiem typu
+  glowGroup: number | null // podświetlona interwencja bez przycisku (tryb patrol)
+  verifyTop: number // ile odcinków do sprawdzenia pokazać (0 = żadnego)
+  reports: string[] // widoczne meldunki
+  reportFocus: string | null
+  overlayClosed: string[] // drogi zamknięte przez meldunek
+  overlayOpen: string[] // drogi otwarte przez meldunek
+  alerts: boolean
+  alertSel: string | null
+  focus: MapFocus | null
   basemap: boolean
   reducedMotion: boolean
+  t: Strings
 }
 
 interface Props {
@@ -40,6 +62,7 @@ interface Props {
   bottomInset: number
   topInset: number
   onRepair: () => void
+  onAlert?: (osm: string) => void
 }
 
 const EMPTY: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] }
@@ -47,10 +70,7 @@ const inList = (prop: string, ids: (string | number)[]): ExpressionSpecification
 const notIn = (prop: string, ids: (string | number)[]): ExpressionSpecification => ['!', inList(prop, ids)]
 const LABEL_MIN_POP = 250
 const COUNT_MIN = 100 // liczbę osób pod nazwą pokazujemy tylko od tej wartości, żeby nie zaśmiecać mapy
-
-const AMENITY: Record<string, string> = {
-  fire_station: 'Fire station', doctors: 'Doctor', pharmacy: 'Pharmacy', police: 'Police', townhall: 'Town hall', hospital: 'Hospital',
-}
+const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
 function hatchImage(): ImageData {
   const s = 12
@@ -86,15 +106,30 @@ function edgePoint(b: [number, number, number, number], target: [number, number]
   return { at: [cx + (dx * t) / k, cy + dy * t], angle: (Math.atan2(-dy, dx) * 180) / Math.PI }
 }
 
-export function MapView({ data, state, rightInset, bottomInset, topInset, onRepair }: Props) {
+export function MapView({ data, state, rightInset, bottomInset, topInset, onRepair, onAlert }: Props) {
   const el = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const readyRef = useRef(false)
   const townLabels = useRef<Map<string, HTMLElement>>(new Map())
+  const hospitalEls = useRef<{ el: HTMLElement; name: string }[]>([])
+  const badgeEls = useRef<Map<number, HTMLElement>>(new Map())
+  const verifyEls = useRef<{ el: HTMLElement; rank: number }[]>([])
+  const popupRef = useRef<maplibregl.Popup | null>(null)
   const callout = useRef<maplibregl.Marker | null>(null)
+  const focusKey = useRef<number>(-1)
   const onRepairRef = useRef(onRepair)
+  const onAlertRef = useRef(onAlert)
   const stateRef = useRef(state)
-  useEffect(() => { onRepairRef.current = onRepair; stateRef.current = state })
+  const padRef = useRef({ top: topInset, bottom: bottomInset + 30, left: 40, right: rightInset + 40 })
+  useEffect(() => {
+    onRepairRef.current = onRepair
+    onAlertRef.current = onAlert
+    stateRef.current = state
+    padRef.current = { top: topInset, bottom: bottomInset + 30, left: 40, right: rightInset + 40 }
+  })
+
+  const decisionColor = (d: string) => data.style.field_report_decision?.[d]?.color ?? '#888888'
+  const typeStyle = (type: string) => data.style.intervention_type?.[type] ?? { color: '#455a64', icon: 'road', label: type }
 
   // --- create map once ---------------------------------------------------------------
   useEffect(() => {
@@ -116,11 +151,11 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
       container: el.current!,
       style,
       bounds: data.bounds,
-      fitBoundsOptions: { padding: { top: topInset, bottom: bottomInset + 30, left: 40, right: rightInset + 40 } },
+      fitBoundsOptions: { padding: padRef.current },
       attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
-      maxZoom: 17,
+      maxZoom: 18,
     })
     mapRef.current = map
     map.touchZoomRotate.disableRotation()
@@ -136,6 +171,29 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
       map.addSource('iv', { type: 'geojson', data: data.interventions ?? EMPTY })
       map.addSource('towns', { type: 'geojson', data: data.settlements ?? EMPTY })
       map.addSource('services', { type: 'geojson', data: data.services ?? EMPTY })
+      map.addSource('verify', { type: 'geojson', data: data.verify ?? EMPTY })
+
+      // meldunki: punkt + okrąg o promieniu błędu EGNOS (w metrach)
+      const reports = data.patrol?.reports.filter((r) => r.at) ?? []
+      map.addSource('reports', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: reports.map((r) => ({ type: 'Feature', properties: { id: r.id, decision: r.decision }, geometry: { type: 'Point', coordinates: r.at! } })) },
+      })
+      map.addSource('report-areas', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: reports.map((r) => ({ type: 'Feature', properties: { id: r.id, decision: r.decision }, geometry: ellipse(r.at![0], r.at![1], r.protectionM, r.protectionM) })) },
+      })
+      // alerty: elipsa obszaru pod Galileo EWSS
+      map.addSource('alerts', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: (data.alerts?.items ?? []).filter((a) => a.area).map((a) => ({
+            type: 'Feature', properties: { osm: a.osm, name: a.settlement, people: a.people },
+            geometry: ellipse(a.area!.lon, a.area!.lat, a.area!.a, a.area!.b, a.area!.az),
+          })),
+        },
+      })
 
       const aoiFilter: ExpressionSpecification = ['==', ['get', 'kind'], 'aoi']
       map.addLayer({ id: 'aoi-fill', type: 'fill', source: 'aoi', filter: aoiFilter, paint: { 'fill-color': COLORS.valley, 'fill-opacity': 0.55 } })
@@ -159,7 +217,7 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
         ['any', ['in', 'primary', ['get', 'highway']], ['in', 'secondary', ['get', 'highway']]], 1.6,
         ['in', 'tertiary', ['get', 'highway']], 1.1, 0.7]
       const width = (k: number): ExpressionSpecification =>
-        ['interpolate', ['linear'], ['zoom'], 10, ['*', k, cls], 14, ['*', k * 2.4, cls]]
+        ['interpolate', ['linear'], ['zoom'], 10, ['*', k, cls], 14, ['*', k * 2.4, cls], 17, ['*', k * 5, cls]]
 
       map.addLayer({ id: 'roads-casing', type: 'line', source: 'roads', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': COLORS.night, 'line-width': width(3) } })
       map.addLayer({ id: 'roads', type: 'line', source: 'roads', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': COLORS.road, 'line-width': width(1.5) } })
@@ -206,6 +264,26 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
         paint: { 'line-color': COLORS.highlight, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3, 15, 8] },
       })
 
+      // drogi, których status zmienił meldunek z terenu
+      map.addLayer({ id: 'roads-rep-closed', type: 'line', source: 'roads', filter: inList('edge_id', []), layout: { 'line-cap': 'round' }, paint: { 'line-color': st.lifeline_status.closed.color, 'line-width': width(2.6) } })
+      map.addLayer({ id: 'roads-rep-open', type: 'line', source: 'roads', filter: inList('edge_id', []), layout: { 'line-cap': 'round' }, paint: { 'line-color': COLORS.connected, 'line-width': width(2.6) } })
+
+      // odcinki do sprawdzenia przez patrol
+      const vColor = st.verify_priority?.color ?? COLORS.verify
+      map.addLayer({ id: 'verify-casing', type: 'line', source: 'verify', filter: ['<=', ['get', 'verify_rank'], 0], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': COLORS.night, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7, 15, 16] } })
+      map.addLayer({ id: 'verify', type: 'line', source: 'verify', filter: ['<=', ['get', 'verify_rank'], 0], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': vColor, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4, 15, 10] } })
+
+      // obszary alertów (EWSS)
+      map.addLayer({ id: 'alert-fill', type: 'fill', source: 'alerts', layout: { visibility: 'none' }, paint: { 'fill-color': COLORS.alert, 'fill-opacity': 0.07 } })
+      map.addLayer({ id: 'alert-line', type: 'line', source: 'alerts', layout: { visibility: 'none' }, paint: { 'line-color': COLORS.alert, 'line-width': 1.2, 'line-dasharray': [3, 2], 'line-opacity': 0.7 } })
+      map.addLayer({ id: 'alert-sel', type: 'line', source: 'alerts', filter: inList('osm', []), paint: { 'line-color': COLORS.alert, 'line-width': 3 } })
+
+      // obszary meldunków
+      const dColor: ExpressionSpecification = ['match', ['get', 'decision'],
+        'applied', decisionColor('applied'), 'rejected', decisionColor('rejected'), 'ambiguous', decisionColor('ambiguous'), '#888888']
+      map.addLayer({ id: 'report-area', type: 'fill', source: 'report-areas', filter: inList('id', []), paint: { 'fill-color': dColor, 'fill-opacity': 0.28 } })
+      map.addLayer({ id: 'report-area-line', type: 'line', source: 'report-areas', filter: inList('id', []), paint: { 'line-color': dColor, 'line-width': 2 } })
+
       // lokalne placówki (OSM)
       map.addLayer({
         id: 'services', type: 'circle', source: 'services',
@@ -226,6 +304,12 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
       map.addLayer({
         id: 'towns', type: 'circle', source: 'towns',
         paint: { 'circle-radius': radius, 'circle-color': COLORS.connected, 'circle-stroke-color': COLORS.night, 'circle-stroke-width': 1.6 },
+      })
+
+      // punkt meldunku na wierzchu (widoczny także przy małym przybliżeniu)
+      map.addLayer({
+        id: 'report-dot', type: 'circle', source: 'reports', filter: inList('id', []),
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 5, 16, 6], 'circle-color': dColor, 'circle-stroke-color': COLORS.night, 'circle-stroke-width': 2 },
       })
 
       // etykiety jako HTML (bez serwera glifów, działa offline)
@@ -251,19 +335,60 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
         div.className = `hospital-pointer ${target[0] < cx ? 'to-w' : 'to-e'} ${target[1] > cy ? 'to-n' : 'to-s'}`
         div.title = f.properties?.name ?? 'Hospital'
         div.innerHTML = `<div class="hp-in"><svg viewBox="0 0 20 20" style="transform:rotate(${angle}deg)" aria-hidden="true"><path d="M2 10h12M10 5l5 5-5 5"/></svg><span></span></div>`
-        div.querySelector('span')!.textContent = `Hospital, ${shortHospital(f.properties?.name ?? '')}`
+        hospitalEls.current.push({ el: div, name: shortHospital(f.properties?.name ?? '') })
         new maplibregl.Marker({ element: div, anchor: 'center' }).setLngLat(at).addTo(map)
       })
 
       // podpowiedzi
-      const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10, className: 'tip' })
-      const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+      const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10, className: 'tip', maxWidth: '300px' })
+      popupRef.current = popup
       const show = (e: maplibregl.MapLayerMouseEvent, html: string) => { map.getCanvas().style.cursor = 'pointer'; popup.setLngLat(e.lngLat).setHTML(html).addTo(map) }
       const hide = () => { map.getCanvas().style.cursor = ''; popup.remove() }
+
+      // znaczniki typu interwencji (HTML, ukryte do czasu kroku "Odbudowa")
+      data.interventions?.features.forEach((f) => {
+        const p = f.properties!
+        const r = data.network?.repairs.get(p.group)
+        if (!r) return
+        const ts = typeStyle(r.type)
+        const b = document.createElement('div')
+        b.className = 'iv-badge'
+        b.style.setProperty('--c', ts.color)
+        b.innerHTML = `${iconSvg(ts.icon)}<span class="iv-rank"></span>`
+        b.addEventListener('mouseenter', () => {
+          const s = stateRef.current
+          const rr = s.repairs?.get(p.group) ?? r
+          const tl = s.t.ivType[rr.type] ?? ts.label
+          popup.setLngLat(rr.at).setHTML(`<b>${esc(rr.label)}</b>
+            <span class="tip-type" style="--c:${ts.color}">${iconSvg(ts.icon, 'ti')}${esc(tl)}</span>
+            ${rr.typeLabel ? `<span class="m">${esc(rr.typeLabel)}</span>` : ''}
+            <span>${esc(s.t.alone(rr.rvPeople))}</span>
+            ${rr.damagedBridges ? `<span>${esc(s.t.bridges(rr.damagedBridges))}</span>` : ''}
+            ${rr.rank ? `<span class="m">${esc(s.t.rankOf(rr.rank))}</span>` : ''}`).addTo(map)
+        })
+        b.addEventListener('mouseleave', () => popup.remove())
+        badgeEls.current.set(p.group, b)
+        new maplibregl.Marker({ element: b, anchor: 'center' }).setLngLat(r.at).addTo(map)
+      })
+
+      // numery odcinków do sprawdzenia
+      data.verify?.features.forEach((f) => {
+        const rank = f.properties?.verify_rank
+        if (!rank || rank > 10) return
+        const g = f.geometry as GeoJSON.LineString
+        const mid = g.coordinates[Math.floor(g.coordinates.length / 2)] as [number, number]
+        const div = document.createElement('div')
+        div.className = 'verify-num'
+        div.textContent = String(rank)
+        verifyEls.current.push({ el: div, rank })
+        new maplibregl.Marker({ element: div, anchor: 'center' }).setLngLat(mid).addTo(map)
+      })
+
       map.on('mousemove', 'damage', (e) => {
         const p = e.features?.[0]?.properties
-        if (!p || stateRef.current.stage < 1) return
-        const kind = p.transport_type === 'bridge' ? 'Bridge' : p.transport_type === 'railway' ? 'Railway' : 'Road'
+        const s = stateRef.current
+        if (!p || s.stage < 1) return
+        const kind = s.t.kind[p.transport_type] ?? s.t.kind.road
         show(e, `<b>${esc(kind)}${p.name && p.name !== 'Unknown' ? `, ${esc(p.name)}` : ''}</b>
           <span>Copernicus: ${esc(p.cems_class)}</span><span class="m">${esc(p.image_sensor)}, ${esc(p.image_date)}</span>`)
       })
@@ -273,18 +398,51 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
         if (!p) return
         const s = stateRef.current
         const st3 = s.stage >= 3
-        const status = st3 && s.cutTowns.includes(p.osm) ? 'Cut off: most residents without a hospital in reach'
-          : st3 && s.partialTowns.includes(p.osm) ? 'Partly cut off' : 'Hospital in reach'
-        const lost = st3 && s.lostCounts?.[p.osm] ? `<span>${fmt(s.lostCounts[p.osm])} without access</span>` : ''
-        show(e, `<b>${esc(p.name)}</b><span>${fmt(p.pop)} residents (GHSL)</span>${lost}<span class="m">${status}</span>`)
+        const status = st3 && s.cutTowns.includes(p.osm) ? s.t.townCut : st3 && s.partialTowns.includes(p.osm) ? s.t.townPartial : s.t.townOk
+        const lost = st3 && s.lostCounts?.[p.osm] ? `<span>${esc(s.t.withoutAccess(s.lostCounts[p.osm]))}</span>` : ''
+        show(e, `<b>${esc(p.name)}</b><span>${esc(s.t.residents(p.pop))}</span>${lost}<span class="m">${esc(status)}</span>`)
       })
       map.on('mouseleave', 'towns', hide)
       map.on('mousemove', 'services', (e) => {
         const p = e.features?.[0]?.properties
         if (!p) return
-        show(e, `<b>${esc(p.name || AMENITY[p.amenity] || p.amenity)}</b><span class="m">${esc(AMENITY[p.amenity] ?? p.amenity)}</span>`)
+        const t = stateRef.current.t
+        show(e, `<b>${esc(p.name || t.amenity[p.amenity] || p.amenity)}</b><span class="m">${esc(t.amenity[p.amenity] ?? p.amenity)}</span>`)
       })
       map.on('mouseleave', 'services', hide)
+      map.on('mousemove', 'verify', (e) => {
+        const p = e.features?.[0]?.properties
+        if (!p) return
+        const t = stateRef.current.t
+        show(e, `<b>#${esc(p.verify_rank)} ${esc(p.names)}</b><span>${esc(t.question(p.question))}</span><span class="m">${esc(t.atStake(p.people_at_stake))}</span>`)
+      })
+      map.on('mouseleave', 'verify', hide)
+      const reportTip = (e: maplibregl.MapLayerMouseEvent) => {
+        const id = e.features?.[0]?.properties?.id
+        const r = data.patrol?.reports.find((x) => x.id === id)
+        if (!r) return
+        const t = stateRef.current.t
+        const dl = t.decision[r.decision] ?? data.style.field_report_decision?.[r.decision]?.label ?? r.decision
+        const change = r.road && r.after ? `<span>${esc(r.road)}: ${esc(t.roadStatus[r.before ?? ''] ?? r.before)} → ${esc(t.roadStatus[r.after] ?? r.after)}</span>` : ''
+        show(e, `<b>${esc(r.id)}: ${esc(dl)}</b><span>${esc(t.reason(r))}</span>${change}
+          <span class="m">${esc(t.protection(r.protectionM))}. ${esc(t.osnma(r.osnma))}</span>`)
+      }
+      map.on('mousemove', 'report-dot', reportTip)
+      map.on('mousemove', 'report-area', reportTip)
+      map.on('mouseleave', 'report-dot', hide)
+      map.on('mouseleave', 'report-area', hide)
+      map.on('mousemove', 'alert-fill', (e) => {
+        if (!stateRef.current.alerts) return
+        const p = e.features?.[0]?.properties
+        if (!p) return
+        const t = stateRef.current.t
+        show(e, `<b>${esc(p.name)}</b><span>${esc(t.aPeople(p.people))}</span><span class="m">${esc(t.alertsLabel)}</span>`)
+      })
+      map.on('mouseleave', 'alert-fill', hide)
+      map.on('click', 'alert-fill', (e) => {
+        const osm = e.features?.[0]?.properties?.osm
+        if (osm && stateRef.current.alerts) onAlertRef.current?.(osm)
+      })
 
       readyRef.current = true
       apply()
@@ -300,6 +458,7 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
     const map = mapRef.current
     if (!map || !readyRef.current) return
     const s = stateRef.current
+    const t = s.t
     const st = s.stage
     const imp = s.impassable
     const isImp: ExpressionSpecification = inList('status', imp)
@@ -335,9 +494,23 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
       }, 60)
     }
 
-    const showNext = st >= 4 && s.next
-    map.setFilter('repair-glow', inList('group', showNext ? [s.next!.group] : []))
+    const showNext = s.mode === 'demo' && st >= 4 && s.next
+    const glow = showNext ? s.next!.group : s.glowGroup
+    map.setFilter('repair-glow', inList('group', glow !== null && glow !== undefined ? [glow] : []))
     map.setFilter('damage-next', inList('feature_id', showNext ? s.next!.featureIds : []))
+
+    // meldunki, odcinki do sprawdzenia, alerty
+    map.setFilter('roads-rep-closed', inList('edge_id', s.overlayClosed))
+    map.setFilter('roads-rep-open', inList('edge_id', s.overlayOpen))
+    map.setFilter('verify', ['<=', ['get', 'verify_rank'], s.verifyTop])
+    map.setFilter('verify-casing', ['<=', ['get', 'verify_rank'], s.verifyTop])
+    verifyEls.current.forEach(({ el, rank }) => el.classList.toggle('show', rank <= s.verifyTop))
+    map.setFilter('report-dot', inList('id', s.reports))
+    map.setFilter('report-area', inList('id', s.reports))
+    map.setFilter('report-area-line', inList('id', s.reports))
+    for (const id of ['alert-fill', 'alert-line']) map.setLayoutProperty(id, 'visibility', s.alerts ? 'visible' : 'none')
+    map.setPaintProperty('alert-fill', 'fill-opacity', ['case', ['==', ['get', 'osm'], s.alertSel ?? ''], 0.22, 0.07])
+    map.setFilter('alert-sel', inList('osm', s.alerts && s.alertSel ? [s.alertSel] : []))
 
     const cut = st >= 3 ? s.cutTowns : []
     const partial = st >= 3 ? s.partialTowns : []
@@ -353,27 +526,55 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
       elx.classList.toggle('is-cut', isCut)
       elx.classList.toggle('is-partial', isPartial)
       elx.classList.toggle('is-back', back.includes(id))
-      elx.classList.toggle('show', elx.dataset.big === 'true' || isCut || back.includes(id))
+      elx.classList.toggle('is-alert', s.alerts && s.alertSel === id)
+      elx.classList.toggle('show', elx.dataset.big === 'true' || isCut || back.includes(id) || (s.alerts && s.alertSel === id))
       const n = s.lostCounts?.[id] ?? 0
-      elx.querySelector('.tp')!.textContent = (isCut || isPartial) && n >= COUNT_MIN ? `${fmt(n)} without access` : ''
+      elx.querySelector('.tp')!.textContent = (isCut || isPartial) && n >= COUNT_MIN ? t.withoutAccess(n) : ''
+    })
+    hospitalEls.current.forEach(({ el, name }) => { el.querySelector('span')!.textContent = t.hospital(name) })
+
+    // znaczniki typu interwencji
+    const badges = new Set(s.badges)
+    badgeEls.current.forEach((b, g) => {
+      const on = badges.has(g)
+      b.classList.toggle('show', on)
+      const rank = s.repairs?.get(g)?.rank
+      b.querySelector('.iv-rank')!.textContent = rank ? String(rank) : ''
     })
 
     callout.current?.remove()
     callout.current = null
     if (showNext) {
-      const f = data.interventions?.features.find((x) => x.properties?.group === s.next!.group)
-      if (f) {
+      const r = s.repairs?.get(s.next!.group)
+      if (r) {
+        const ts = typeStyle(r.type)
         const div = document.createElement('div')
         div.className = 'callout'
         const btn = document.createElement('button')
         btn.type = 'button'
         btn.className = 'callout-btn'
-        btn.innerHTML = '<span class="cb-a"></span><span class="cb-b"></span>'
-        btn.querySelector('.cb-a')!.textContent = s.next!.first ? 'Restore this first' : 'Restore next'
-        btn.querySelector('.cb-b')!.textContent = s.next!.gain > 0 ? `+${fmt(s.next!.gain)} people back in reach` : 'No one back in reach yet'
+        btn.style.setProperty('--c', ts.color)
+        btn.innerHTML = `<span class="cb-ic">${iconSvg(ts.icon)}</span><span class="cb-t"><span class="cb-a"></span><span class="cb-b"></span></span>`
+        btn.querySelector('.cb-a')!.textContent = s.next!.first ? t.restoreFirst : t.restoreNext
+        btn.querySelector('.cb-b')!.textContent = s.next!.gain > 0 ? t.calloutGain(s.next!.gain) : t.calloutNone
+        btn.title = `${r.label}. ${t.ivType[r.type] ?? ts.label}`
         btn.addEventListener('click', (e) => { e.stopPropagation(); onRepairRef.current() })
         div.appendChild(btn)
-        callout.current = new maplibregl.Marker({ element: div, anchor: 'bottom', offset: [0, -14] }).setLngLat(centroidOf(f.geometry)).addTo(map)
+        callout.current = new maplibregl.Marker({ element: div, anchor: 'bottom', offset: [0, -14] }).setLngLat(r.at).addTo(map)
+      }
+    }
+
+    // ruch kamery (patrol, alerty, powrót do widoku)
+    if (s.focus && s.focus.key !== focusKey.current) {
+      focusKey.current = s.focus.key
+      popupRef.current?.remove()
+      const duration = s.reducedMotion ? 0 : 1600
+      map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 })
+      if (s.focus.bbox) map.fitBounds(s.focus.bbox, { padding: padRef.current, duration, maxZoom: s.focus.zoom ?? 16.5 })
+      else if (s.focus.center) {
+        // offset zamiast padding: padding w flyTo zostaje w kamerze na stałe i psuje późniejsze dopasowania
+        const p = padRef.current
+        map.flyTo({ center: s.focus.center, zoom: s.focus.zoom ?? 16, offset: [(p.left - p.right) / 2, (p.top - p.bottom) / 2], duration })
       }
     }
   }
@@ -381,10 +582,25 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
   // Etykiety: najważniejsze (najwięcej osób bez dostępu) wygrywają, kolidujące chowamy.
   function declutter() {
     const s = stateRef.current
+    // znaczniki interwencji: wyższa pozycja w rankingu wygrywa; nic nie wchodzi pod przycisk "Napraw"
+    const taken: DOMRect[] = []
+    const cr = callout.current?.getElement().getBoundingClientRect()
+    if (cr) taken.push(cr)
+    const overl = (r: DOMRect) => taken.some((p) => r.left < p.right + 2 && r.right > p.left - 2 && r.top < p.bottom + 2 && r.bottom > p.top - 2)
+    ;[...badgeEls.current.entries()]
+      .filter(([, e]) => e.classList.contains('show'))
+      .sort((a, b) => (s.repairs?.get(a[0])?.rank ?? 99) - (s.repairs?.get(b[0])?.rank ?? 99))
+      .forEach(([, e]) => {
+        e.classList.remove('collide')
+        const r = e.getBoundingClientRect()
+        if (overl(r)) e.classList.add('collide')
+        else taken.push(r)
+      })
+
     const pops = new Map(data.settlements?.features.map((f) => [f.properties!.osm as string, (f.properties!.pop as number) ?? 0]))
     const items = [...townLabels.current.entries()].filter(([, e]) => e.classList.contains('show'))
     items.forEach(([, e]) => e.classList.remove('collide', 'no-count'))
-    const prio = (id: string) => (s.stage >= 3 && s.cutTowns.includes(id) ? 1500 : 0) + (s.lostCounts?.[id] ?? 0) * 10 + (pops.get(id) ?? 0)
+    const prio = (id: string) => (s.alerts && s.alertSel === id ? 1e6 : 0) + (s.stage >= 3 && s.cutTowns.includes(id) ? 1500 : 0) + (s.lostCounts?.[id] ?? 0) * 10 + (pops.get(id) ?? 0)
     items.sort((a, b) => prio(b[0]) - prio(a[0]))
     const placed: DOMRect[] = []
     const hits = (r: DOMRect) => placed.some((p) => r.left < p.right && r.right > p.left && r.top < p.bottom && r.bottom > p.top)
@@ -423,7 +639,7 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
           map.setPaintProperty('towns-pulse', 'circle-stroke-opacity', 0.9 * (1 - ph))
           map.setPaintProperty('towns-pulse', 'circle-stroke-width', 2 + 10 * ph)
         }
-        if (s.stage >= 4 && s.next) {
+        if ((s.mode === 'demo' && s.stage >= 4 && s.next) || s.glowGroup !== null) {
           const w = 0.5 + 0.5 * Math.sin(((t - t0) / 900) * Math.PI)
           map.setPaintProperty('repair-glow', 'line-opacity', 0.4 + 0.55 * w)
         }
@@ -443,10 +659,11 @@ export function MapView({ data, state, rightInset, bottomInset, topInset, onRepa
 
   return (
     <>
-      <div ref={el} className="map" role="region" aria-label="Map of the flood area, roads and villages" />
+      <div ref={el} className="map" role="region" aria-label={state.t.mapAria} />
       <p className="attribution">
-        {data.summary.attribution.join('. ')}. Map: <a href="https://maplibre.org" target="_blank" rel="noreferrer">MapLibre</a>
+        {data.attribution.join('. ')}. Map: <a href="https://maplibre.org" target="_blank" rel="noreferrer">MapLibre</a>
       </p>
     </>
   )
 }
+
