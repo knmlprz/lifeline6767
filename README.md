@@ -49,7 +49,7 @@ Dane mają nagłówek bez cache, więc po podmianie plików jury od razu widzi n
 | → / spacja / PageDown | następny krok, w kroku 5 kolejna naprawa (działa też pilot do prezentacji) |
 | ← / PageUp | wstecz |
 | R | od początku |
-| B | podkład OpenStreetMap (tylko z internetem) |
+| B | podkład OpenStreetMap (domyślnie włączony, gdy jest internet) |
 
 Adres specjalny `?autoplay`: cała sekwencja sama z trzema naprawami, do nagrania zapasowego.
 

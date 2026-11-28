@@ -56,7 +56,7 @@ function Lifeline({ data }: { data: AppData }) {
   const [stage, setStage] = useState(0)
   const [k, setK] = useState(0)
   const [scenario, setScenario] = useState<ScenarioKey>('base')
-  const [basemap, setBasemap] = useState(false)
+  const [basemap, setBasemap] = useState(() => (typeof navigator === "undefined" ? true : navigator.onLine))
   const [toast, setToast] = useState<string | null>(null)
 
   const T = n?.thresholdMin ?? 45
